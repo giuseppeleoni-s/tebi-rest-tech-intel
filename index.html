@@ -13,122 +13,129 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700&display=swap');
 :root {
   color-scheme: light;
-  --espresso: #261C0A; --espresso-deep: #140E05;
-  --tebi-yellow: #F4E45D; --tebi-yellow-soft: #FBF5C5;
-  --sea-salt: #F0F0EB; --oyster: #E4E2DB;
-  --ink-1: #261C0A; --ink-2: #4A3E2A; --ink-3: #7A6F5C; --ink-4: #A59C8B;
-  --line-1: #E4E2DB; --line-2: #D4D1C6;
-  --success: #5DAE23; --success-bg: #E7F3D7;
-  --warning: #EF7110; --warning-bg: #FCE2CE;
-  --danger: #D02C1A; --danger-bg: #F7D7D3;
-  --info: #606CEE; --info-bg: #E0E3FB;
-  --font-display: 'Marund', Georgia, serif;
-  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 10px; --radius-lg: 12px; --radius-xl: 14px; --radius-pill: 999px;
-  --shadow-1: 0 1px 2px rgba(38,28,10,.03);
-  --shadow-2: 0 6px 18px rgba(38,28,10,.04), 0 1px 2px rgba(38,28,10,.025);
-  --ease-out: cubic-bezier(.16,1,.3,1); --dur-base: 220ms;
+  --espresso:#261C0A; --tebi-yellow:#F4E45D; --tebi-yellow-soft:#FBF5C5;
+  --sea-salt:#F0F0EB; --oyster:#E4E2DB;
+  --ink-1:#261C0A; --ink-2:#4A3E2A; --ink-3:#7A6F5C; --ink-4:#A59C8B;
+  --line-1:#E4E2DB; --line-2:#D4D1C6;
+  --font-display:'Marund',Georgia,serif;
+  --font-sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --radius-xs:6px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px; --radius-xl:14px; --radius-pill:999px;
+  --shadow-1:0 1px 2px rgba(38,28,10,.03);
+  --shadow-2:0 6px 18px rgba(38,28,10,.04),0 1px 2px rgba(38,28,10,.025);
+  --ease-out:cubic-bezier(.16,1,.3,1); --dur:220ms;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color: var(--ink-1); background: var(--sea-salt); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--ink-1);background:var(--sea-salt);-webkit-font-smoothing:antialiased;min-height:100vh;}
 
-/* ── TOPBAR ── */
-.topbar { background: var(--espresso); height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 12px rgba(38,28,10,.18); }
-.topbar-left { display: flex; align-items: center; gap: 16px; }
-.topbar-logo svg { width: 72px; height: auto; fill: var(--tebi-yellow); display: block; }
-.topbar-divider { width: 1px; height: 20px; background: rgba(244,228,93,.25); }
-.topbar-title { font-size: 13px; font-weight: 500; color: rgba(240,240,235,.75); }
-.topbar-badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: rgba(244,228,93,.15); color: rgba(244,228,93,.8); border: 1px solid rgba(244,228,93,.2); border-radius: var(--radius-pill); padding: 3px 10px; }
+/* TOPBAR */
+.topbar{background:var(--espresso);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(38,28,10,.18);}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.topbar-logo svg{width:72px;height:auto;fill:var(--tebi-yellow);display:block;}
+.topbar-div{width:1px;height:20px;background:rgba(244,228,93,.25);}
+.topbar-title{font-size:13px;font-weight:500;color:rgba(240,240,235,.75);}
+.topbar-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(244,228,93,.15);color:rgba(244,228,93,.8);border:1px solid rgba(244,228,93,.2);border-radius:var(--radius-pill);padding:3px 10px;}
 
-/* ── WEEK NAV ── */
-.week-nav { background: #fff; border-bottom: 1px solid var(--line-1); padding: 0 24px; display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; position: sticky; top: 56px; z-index: 100; }
-.week-nav::-webkit-scrollbar { display: none; }
-.week-nav-label { font-size: 11px; font-weight: 700; color: var(--ink-4); text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; white-space: nowrap; padding: 15px 0; }
-.week-tab { font-family: var(--font-sans); padding: 15px 16px; border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--ink-3); white-space: nowrap; border-bottom: 2px solid transparent; transition: all var(--dur-base) var(--ease-out); }
-.week-tab:hover { color: var(--espresso); }
-.week-tab.active { color: var(--espresso); font-weight: 700; border-bottom-color: var(--espresso); }
+/* WEEK NAV */
+.week-nav{background:#fff;border-bottom:1px solid var(--line-1);padding:0 24px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:100;}
+.week-nav::-webkit-scrollbar{display:none;}
+.wnl{font-size:11px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.06em;margin-right:10px;white-space:nowrap;padding:15px 0;}
+.week-tab{font-family:var(--font-sans);padding:15px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink-3);white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--dur) var(--ease-out);}
+.week-tab:hover{color:var(--espresso);}
+.week-tab.active{color:var(--espresso);font-weight:700;border-bottom-color:var(--espresso);}
 
-/* ── LAYOUT ── */
-.page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; display: flex; gap: 24px; }
-.sidebar { width: 210px; flex-shrink: 0; }
-.sidebar-inner { position: sticky; top: 112px; display: flex; flex-direction: column; gap: 16px; }
-.sidebar-group-label { font-size: 10px; font-weight: 700; color: var(--ink-4); text-transform: uppercase; letter-spacing: .08em; padding: 0 4px 6px; }
-.sidebar-links { display: flex; flex-direction: column; gap: 1px; }
-.sidebar-link { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); font-size: 12px; color: var(--ink-2); text-decoration: none; transition: all var(--dur-base) var(--ease-out); font-weight: 500; }
-.sidebar-link:hover { background: var(--oyster); color: var(--espresso); }
-.sidebar-link.active { background: var(--tebi-yellow-soft); color: var(--espresso); font-weight: 700; }
-.sidebar-us .sidebar-link:hover { background: #EEF0F8; color: #2E38B0; }
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.week-pane { display: none; flex-direction: column; gap: 16px; }
-.week-pane.active { display: flex; }
+/* LAYOUT */
+.page{max-width:1080px;margin:0 auto;padding:28px 20px 64px;display:flex;gap:24px;}
+.sidebar{width:210px;flex-shrink:0;}
+.sidebar-inner{position:sticky;top:112px;display:flex;flex-direction:column;gap:16px;}
+.sb-group-label{font-size:10px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.08em;padding:0 4px 6px;}
+.sb-links{display:flex;flex-direction:column;gap:1px;}
+.sb-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12px;color:var(--ink-2);text-decoration:none;transition:all var(--dur) var(--ease-out);font-weight:500;}
+.sb-link:hover{background:var(--oyster);color:var(--espresso);}
+.sb-link.active{background:var(--tebi-yellow-soft);color:var(--espresso);font-weight:700;}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;}
+.week-pane{display:none;flex-direction:column;gap:16px;}
+.week-pane.active{display:flex;}
 
-/* ── HERO ── */
-.hero { background: var(--espresso); border-radius: var(--radius-xl); padding: 32px 36px; color: var(--sea-salt); position: relative; overflow: hidden; }
-.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% -20%, rgba(244,228,93,.12) 0%, transparent 60%); pointer-events: none; }
-.hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(244,228,93,.7); margin-bottom: 12px; }
-.hero-title { font-family: var(--font-display); font-size: 38px; font-weight: 500; line-height: 1.06; letter-spacing: -.02em; color: var(--sea-salt); margin-bottom: 8px; }
-.hero-sub { font-size: 13px; color: rgba(240,240,235,.6); margin-bottom: 18px; }
-.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-tag { font-size: 12px; font-weight: 600; background: rgba(240,240,235,.1); color: var(--sea-salt); border: 1px solid rgba(240,240,235,.15); border-radius: var(--radius-pill); padding: 4px 12px; }
+/* HERO */
+.hero{background:var(--espresso);border-radius:var(--radius-xl);padding:32px 36px;color:var(--sea-salt);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% -20%,rgba(244,228,93,.12) 0%,transparent 60%);pointer-events:none;}
+.hero-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,228,93,.7);margin-bottom:12px;}
+.hero-title{font-family:var(--font-display);font-size:38px;font-weight:500;line-height:1.06;letter-spacing:-.02em;color:var(--sea-salt);margin-bottom:8px;}
+.hero-sub{font-size:13px;color:rgba(240,240,235,.6);margin-bottom:18px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.hero-tag{font-size:12px;font-weight:600;background:rgba(240,240,235,.1);color:var(--sea-salt);border:1px solid rgba(240,240,235,.15);border-radius:var(--radius-pill);padding:4px 12px;}
 
-/* ── TL;DR ── */
-.tldr { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line-1); overflow: hidden; box-shadow: var(--shadow-1); }
-.tldr-header { background: var(--oyster); padding: 12px 18px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); border-bottom: 1px solid var(--line-2); }
-.tldr-row { display: flex; align-items: flex-start; padding: 11px 18px; border-bottom: 1px solid var(--line-1); gap: 14px; }
-.tldr-row:last-child { border-bottom: none; }
-.tldr-theme { width: 150px; flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--espresso); }
-.tldr-text { font-size: 13px; color: var(--ink-2); flex: 1; line-height: 1.55; }
+/* TLDR */
+.tldr{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.tldr-hdr{background:var(--oyster);padding:12px 18px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);border-bottom:1px solid var(--line-2);}
+.tldr-row{display:flex;align-items:flex-start;padding:11px 18px;border-bottom:1px solid var(--line-1);gap:14px;}
+.tldr-row:last-child{border-bottom:none;}
+.tldr-theme{width:150px;flex-shrink:0;font-size:13px;font-weight:700;color:var(--espresso);}
+.tldr-text{font-size:13px;color:var(--ink-2);flex:1;line-height:1.55;}
+.tldr-eu .tldr-theme{color:var(--espresso);}
+.tldr-us .tldr-theme{color:var(--ink-3);}
 
-/* ── REGION DIVIDERS ── */
-.region-header { display: flex; align-items: center; gap: 12px; padding: 6px 0 4px; }
-.region-header-label { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--espresso); letter-spacing: -.01em; }
-.region-header-line { flex: 1; height: 1px; background: var(--line-2); }
-.region-header-sub { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-4); white-space: nowrap; }
-.region-header.us .region-header-label { color: var(--ink-3); font-size: 18px; }
-.region-header.us .region-header-line { background: var(--line-1); }
+/* REGION HEADERS */
+.region-hdr{display:flex;align-items:center;gap:12px;padding:6px 0 4px;}
+.region-hdr-label{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--espresso);letter-spacing:-.01em;}
+.region-hdr-line{flex:1;height:1px;background:var(--line-2);}
+.region-hdr-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap;}
+.region-hdr.us .region-hdr-label{color:var(--ink-3);font-size:18px;}
+.region-hdr.us .region-hdr-line{background:var(--line-1);}
 
-/* ── SECTIONS ── */
-.section { background: #fff; border-radius: var(--radius-lg); border: 1px solid var(--line-1); overflow: hidden; box-shadow: var(--shadow-1); }
-.section.us-section { box-shadow: none; background: #FAFAF8; border-color: var(--line-1); }
-.section-header { display: flex; align-items: center; gap: 10px; padding: 14px 20px; cursor: pointer; user-select: none; border-bottom: 1px solid var(--line-1); transition: background var(--dur-base) var(--ease-out); }
-.section-header:hover { background: var(--sea-salt); }
-.section.us-section .section-header:hover { background: #F4F5FB; }
-.section-icon { font-size: 17px; }
-.section-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--espresso); flex: 1; letter-spacing: -.01em; }
-.section.us-section .section-title { color: var(--ink-2); font-size: 17px; }
-.section-toggle { font-size: 11px; color: var(--ink-4); transition: transform var(--dur-base) var(--ease-out); }
-.section-body { padding: 22px 24px; }
-.section.collapsed .section-body { display: none; }
-.section.collapsed .section-toggle { transform: rotate(-90deg); }
+/* EU SECTIONS */
+.section{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.sec-hdr{display:flex;align-items:center;gap:10px;padding:14px 20px;cursor:pointer;user-select:none;border-bottom:1px solid var(--line-1);transition:background var(--dur) var(--ease-out);}
+.sec-hdr:hover{background:var(--sea-salt);}
+.sec-icon{font-size:17px;}
+.sec-title{font-family:var(--font-display);font-size:19px;font-weight:500;color:var(--espresso);flex:1;letter-spacing:-.01em;}
+.sec-toggle{font-size:11px;color:var(--ink-4);transition:transform var(--dur) var(--ease-out);}
+.sec-body{padding:22px 24px;}
+.section.collapsed .sec-body{display:none;}
+.section.collapsed .sec-toggle{transform:rotate(-90deg);}
 
-/* ── STORIES ── */
-.story { margin-bottom: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--line-1); }
-.story:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.story-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-.story-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--espresso); line-height: 1.15; letter-spacing: -.01em; }
-.us-section .story-title { font-size: 16px; color: var(--ink-1); }
-.story-source { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: var(--oyster); color: var(--ink-3); border-radius: var(--radius-xs); padding: 2px 7px; white-space: nowrap; }
-.story-body { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-bottom: 10px; }
-.quote { border-left: 2px solid var(--espresso); background: var(--sea-salt); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-style: italic; font-size: 13px; color: var(--ink-2); margin: 10px 0; line-height: 1.6; }
-.us-section .quote { border-left-color: var(--ink-4); }
-.insight { background: var(--tebi-yellow-soft); border: 1px solid rgba(244,228,93,.6); border-radius: var(--radius-md); padding: 11px 15px; font-size: 13px; margin-top: 10px; line-height: 1.6; color: var(--ink-2); }
-.insight-label { font-weight: 800; color: var(--espresso); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
-.us-signal { background: #F0F1FB; border: 1px solid #D4D8F5; border-radius: var(--radius-md); padding: 11px 15px; font-size: 13px; margin-top: 10px; line-height: 1.6; color: var(--ink-2); }
-.us-signal-label { font-weight: 800; color: #2E38B0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-right: 6px; }
+/* EU STORIES */
+.story{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line-1);}
+.story:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.story-meta{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.story-title{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--espresso);line-height:1.15;letter-spacing:-.01em;text-decoration:none;}
+.story-title:hover{text-decoration:underline;text-underline-offset:3px;}
+.story-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--oyster);color:var(--ink-3);border-radius:var(--radius-xs);padding:2px 7px;white-space:nowrap;}
+.story-body{font-size:14px;color:var(--ink-2);line-height:1.65;margin-bottom:10px;}
+.quote{border-left:2px solid var(--espresso);background:var(--sea-salt);padding:10px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;font-size:13px;color:var(--ink-2);margin:10px 0;line-height:1.6;}
+.insight{background:var(--tebi-yellow-soft);border:1px solid rgba(244,228,93,.6);border-radius:var(--radius-md);padding:11px 15px;font-size:13px;margin-top:10px;line-height:1.6;color:var(--ink-2);}
+.insight-lbl{font-weight:800;color:var(--espresso);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px;}
 
-/* ── PM TABLE ── */
-.pm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.pm-table th { background: var(--espresso); color: var(--sea-salt); padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-.pm-table td { padding: 11px 16px; border-bottom: 1px solid var(--line-1); vertical-align: top; line-height: 1.55; }
-.pm-table tr:last-child td { border-bottom: none; }
-.pm-table tr:nth-child(even) td { background: var(--sea-salt); }
-.pm-opp { font-weight: 700; color: var(--espresso); font-family: var(--font-display); font-size: 14px; letter-spacing: -.01em; }
+/* US SIGNALS — compact card list */
+.us-signals{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.us-signal-card{display:flex;flex-direction:column;padding:14px 20px;border-bottom:1px solid var(--line-1);gap:4px;}
+.us-signal-card:last-child{border-bottom:none;}
+.us-signal-card:hover{background:#FAFAFA;}
+.usc-top{display:flex;align-items:flex-start;gap:10px;}
+.usc-icon{font-size:15px;flex-shrink:0;margin-top:2px;}
+.usc-title{font-family:var(--font-display);font-size:15px;font-weight:500;color:var(--ink-1);line-height:1.2;letter-spacing:-.01em;text-decoration:none;flex:1;}
+.usc-title:hover{color:var(--espresso);text-decoration:underline;text-underline-offset:3px;}
+.usc-meta{display:flex;align-items:center;gap:6px;padding-left:25px;}
+.usc-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-4);background:var(--oyster);border-radius:var(--radius-xs);padding:1px 6px;}
+.usc-body{font-size:13px;color:var(--ink-3);line-height:1.55;padding-left:25px;}
+.usc-watch{display:flex;align-items:flex-start;gap:6px;padding:8px 10px 8px 25px;background:#F0F1FB;border-radius:var(--radius-sm);margin-top:6px;font-size:12px;color:#2E38B0;line-height:1.5;}
+.usc-watch-lbl{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;margin-right:2px;}
 
-/* ── ALERT BANNER ── */
-.alert-banner { background: var(--tebi-yellow-soft); border: 1px solid rgba(244,228,93,.7); border-radius: var(--radius-md); padding: 12px 16px; font-size: 13px; color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
-.alert-banner-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+/* PM TABLE */
+.pm-table{width:100%;border-collapse:collapse;font-size:13px;}
+.pm-table th{background:var(--espresso);color:var(--sea-salt);padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.pm-table td{padding:11px 16px;border-bottom:1px solid var(--line-1);vertical-align:top;line-height:1.55;}
+.pm-table tr:last-child td{border-bottom:none;}
+.pm-table tr:nth-child(even) td{background:var(--sea-salt);}
+.pm-opp{font-weight:700;color:var(--espresso);font-family:var(--font-display);font-size:14px;letter-spacing:-.01em;}
+.pm-src{font-size:11px;color:var(--ink-4);margin-top:3px;}
+.pm-src a{color:var(--ink-3);text-decoration:none;}
+.pm-src a:hover{color:var(--espresso);text-decoration:underline;}
 
-@media (max-width: 720px) { .sidebar { display: none; } .page { padding: 16px 12px 48px; } .hero { padding: 24px 22px; } .hero-title { font-size: 28px; } .tldr-theme { width: 110px; } }
+/* ALERT BANNER */
+.alert-banner{background:var(--tebi-yellow-soft);border:1px solid rgba(244,228,93,.7);border-radius:var(--radius-md);padding:12px 16px;font-size:13px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;}
+
+@media(max-width:720px){.sidebar{display:none;}.page{padding:16px 12px 48px;}.hero{padding:24px 22px;}.hero-title{font-size:28px;}.tldr-theme{width:110px;}}
 </style>
 </head>
 <body>
@@ -141,338 +148,246 @@ body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color:
         <path d="M477.51,36.2c5.53-13.36-.81-28.67-14.17-34.2-13.36-5.53-28.67.81-34.2,14.17-5.53,13.36.81,28.67,14.17,34.2,13.36,5.53,28.67-.81,34.2-14.17Z"/>
       </svg>
     </div>
-    <div class="topbar-divider"></div>
+    <div class="topbar-div"></div>
     <span class="topbar-title">Restaurant Tech Intelligence</span>
   </div>
   <span class="topbar-badge">Internal &middot; Confidential</span>
 </div>
 
-<div class="week-nav" id="weekNav"><span class="week-nav-label">Edition</span></div>
+<div class="week-nav" id="weekNav"><span class="wnl">Edition</span></div>
 
 <div class="page">
-  <div class="sidebar">
-    <div class="sidebar-inner" id="sidebarInner"></div>
-  </div>
+  <div class="sidebar"><div class="sidebar-inner" id="sidebarInner"></div></div>
   <div class="main" id="mainContent"></div>
 </div>
 
 <script>
-// ── DATA ─────────────────────────────────────────────────────────────────────
-// region: "eu" | "us" | "global"
-// US sections use usSignal instead of insight (different styling + label)
 const WEEKS = [{
-  id: "2026-06-04",
-  label: "June 4, 2026",
-  dateRange: "May 29 – June 4, 2026",
-  tags: ["CHR Group acquires Rmoni + Andy", "Delivery commission 27%+", "allO $14M (US)", "SpotOn Profit AI (US)", "Loyalty 4.0"],
-  tldr: [
-    {region:"eu", theme:"🇪🇺 M&A", text:"CHR Group (UK/EU) acquires Rmoni and Andy — consolidation accelerating among European foodservice tech providers"},
-    {region:"eu", theme:"🇪🇺 Economics", text:"The 27% delivery commission conversation is going global — EU operators are paying the same, and direct ordering tech is mature enough to act on now"},
-    {region:"us", theme:"🇺🇸 Funding", text:"allO raises $14M Series A for an AI-native OS targeting US independents — watch whether they expand to EU"},
-    {region:"us", theme:"🇺🇸 AI Tools", text:"SpotOn Profit AI beta + NRA Show wave of back-office AI tools — this pattern will reach EU operators within 12–18 months"},
-    {region:"us", theme:"🇺🇸 Loyalty", text:"Chipotle declares 'Loyalty 4.0' (conversations not points) and Blackbird targets US independents — signals EU loyalty expectations are about to rise"},
-    {region:"us", theme:"🇺🇸 Macro", text:"McDonald's betting on AI drive-thrus and connected ops — enterprise playbook that filters down to independent expectations globally"},
+  id:"2026-06-04",
+  label:"June 4, 2026",
+  dateRange:"May 29 – June 4, 2026",
+  tags:["allO €12M — EU competitor","CHR Group consolidation","Delivery commission 27%+","Chipotle Loyalty 4.0","SpotOn Profit AI"],
+  tldr:[
+    {r:"eu",theme:"🇪🇺 Direct competitor",text:"allO (Munich) raises €12M to expand its AI restaurant OS across Europe — 1,000+ German locations, now pushing internationally. Direct Tebi competitor."},
+    {r:"eu",theme:"🇪🇺 M&A",text:"CHR Group acquires Rmoni + Andy (backed by PSG Equity) — but targets large chains, not independents. Confirms EU market is consolidating."},
+    {r:"eu",theme:"🇪🇺 Economics",text:"Delivery platforms take 15–30% per order in the EU too. Direct ordering costs just 2.9–3.3%. The math is impossible to ignore for independent operators."},
+    {r:"us",theme:"🇺🇸 AI tools",text:"SpotOn Profit AI (open beta June 2) considers weather signals, multi-source data — proactive recommendations, not just reports. Sets a new US SMB bar."},
+    {r:"us",theme:"🇺🇸 Loyalty",text:"Chipotle's 'Rewards on Repeat' relaunch: 21M active members, 25% growth in daily sign-ups. Loyalty-linked guests return at 30% vs 7% baseline."},
+    {r:"us",theme:"🇺🇸 Platform",text:"PAR Intelligence launches as agentic AI OS for multi-unit operators — 150,000 locations, 12B annual transactions. Enterprise signal; Tebi's market is smaller but faster."},
   ],
-  sections: [
-    // ── EU SECTIONS ──────────────────────────────────────────────────────────
+  euSections:[
     {
-      id: "eu-ma", icon: "🏗️", title: "European Market Moves", region: "eu",
-      stories: [
-        {
-          title: "CHR Group acquires Rmoni and Andy — EU consolidation accelerates",
-          source: "PA Media",
-          body: "UK/European restaurant tech group CHR Group has acquired both Rmoni (monitoring and analytics) and Andy (HACCP and operational management software, headquartered in Spain) to position itself as a full-stack digital partner for European foodservice. This is part of a broader consolidation wave as EU restaurant tech vendors race to build comprehensive platforms.",
-          quote: null,
-          insight: "This is Tebi's backyard. CHR Group is building exactly the kind of integrated stack that competes with Tebi's proposition. Key question: are they targeting independent restaurants (1–5 locations) or larger chains? If they move down-market, they're a direct threat. Worth monitoring their pricing and sales motion closely. Tebi's advantage: purpose-built for independents, not retrofitted from enterprise."
-        }
-      ]
+      id:"eu-competitor", icon:"⚔️", title:"Direct Competitor — allO",
+      stories:[{
+        title:"allO raises €12M Series A to expand AI restaurant OS across Europe",
+        source:"EU-Startups / Hospitality Net",
+        url:"https://www.eu-startups.com/2026/05/munichs-allo-raises-e12-million-series-a-to-expand-its-ai-operating-system-for-restaurants-across-europe/",
+        body:"Munich-based allO has raised €12M ($14M) in a Series A led by Zigg Capital to expand its AI-native operating system across Europe. The platform replaces fragmented back-office tools with a unified POS, payments, reservations, delivery, and AI-agent layer. allO currently serves 1,000+ locations in Germany, with 6x location growth and 3.5x revenue growth year-on-year. 30% of new customers come via referrals. They have just launched a Reservation & Ordering Voice Agent — the first of 10+ AI 'digital employees' planned over the next 18 months.",
+        quote:null,
+        insight:"This is Tebi's closest EU competitor right now. allO is an end-to-end OS play targeting independent and small-chain restaurants in Germany and expanding across Europe — exactly Tebi's market. Key differentiators to understand: allO is POS + payments + reservations + delivery + AI agents in one. Tebi needs a clear answer to 'how are you different from allO?' The notable gap: allO's advisory board includes ex-Toast and ex-Starbucks Germany — strong operator credibility. Worth doing a deep competitive analysis."
+      }]
     },
     {
-      id: "eu-economics", icon: "💸", title: "EU Market Economics", region: "eu",
-      stories: [
+      id:"eu-ma", icon:"🏗️", title:"EU Market Consolidation",
+      stories:[{
+        title:"CHR Group acquires Rmoni and Andy — backed by PSG Equity",
+        source:"PR Newswire / FinSMEs",
+        url:"https://www.prnewswire.com/news-releases/chr-group-acquires-rmoni-and-andy-to-help-establish-itself-as-a-leading-digital-partner-for-the-foodservice-industry-302787026.html",
+        body:"French-headquartered CHR Group (ePackPro + Adoria) has acquired Rmoni (Benelux IoT/sensor monitoring, used by McDonald's and Sodexo) and Andy (Spain, HACCP + ops software for large chains including Starbucks, Popeyes, Domino's). Backed by new investment from PSG Equity, CHR now covers 185,000 users across 28,000 foodservice sites in 50 countries. The focus is squarely on enterprise and multi-site operators.",
+        quote:"CHR has established itself as a leading and highly differentiated platform within the European foodservice ecosystem.",
+        insight:"CHR Group is not a direct Tebi competitor — they serve large chains (McDonald's, Sodexo, Starbucks) with food safety compliance and IoT monitoring. Tebi targets independents (1–5 locations). But the broader consolidation signal matters: PE money (PSG Equity) is flowing into EU foodservice tech, and aggregated platforms are forming. Tebi should watch whether CHR or similar groups eventually move down-market toward independents."
+      }]
+    },
+    {
+      id:"eu-economics", icon:"💸", title:"EU Market Economics",
+      stories:[
         {
-          title: "The 27% delivery tax — a global problem EU operators recognise",
-          source: "Times of Israel",
-          body: "A widely-shared op-ed quantified what EU operators already feel: delivery platforms charge an effective 27%+ commission on every order. The author's key point — that technology to bypass this has been mature for years — resonates strongly in European markets where Deliveroo, Just Eat, and Uber Eats dominate. The piece argues restaurants are only now realising they're allowed to use direct ordering tools.",
-          quote: "The technology to do this has been mature and affordable for a couple of years now; what's new is restaurants realizing they're allowed to use it.",
-          insight: "This is a live sales narrative for Tebi across all EU markets. European operators are paying the same 27%+ to Deliveroo and Just Eat as US operators pay to DoorDash. A Tebi direct ordering pitch with a commission savings calculator (\"how much are you giving away per year?\") should land hard. Consider building a market-specific version — UK, Germany, France — with local platform names and local commission rates."
+          title:"Delivery platforms take 15–30% per order — and EU operators are paying the same",
+          source:"Rezku / OPA / Times of Israel",
+          url:"https://rezku.com/blog/third-party-delivery-fees-in-2026-what-doordash-uber-eats-grubhub-really-cost-restaurants/",
+          body:"Third-party delivery commissions run 15–30% in the US, and Deliveroo, Just Eat, and Uber Eats charge comparable rates in EU markets. The structural problem: the average independent restaurant runs on 3–9% net margin, and the platform takes more than that on every delivery order. Shifting just 30% of monthly delivery to direct ordering recovers £30–40K annually for a mid-volume operator. Direct ordering costs just 2.9–3.3% (payment processing only).",
+          quote:"The technology to do this has been mature and affordable for a couple of years now; what's new is restaurants realizing they're allowed to use it.",
+          insight:"This is Tebi's strongest commercial narrative in every EU market. A commission savings calculator — showing a specific restaurant how much they give away per year to Deliveroo or Just Eat, and what they could recover with direct ordering — is a highly concrete top-of-funnel tool. Should be market-specific: UK (Deliveroo/Just Eat), Germany (Lieferando/Uber Eats), France (Uber Eats/Deliveroo). Build this."
         },
         {
-          title: "Reservations platforms now paying restaurants — power dynamics shifting",
-          source: "Expedite",
-          body: "Industry newsletter Expedite explored the dynamic where reservation platforms (OpenTable, Resy) are increasingly paying restaurants referral fees rather than only charging them — a sign the power balance between tech vendors and operators is shifting. Platforms need the inventory more than ever.",
-          quote: null,
-          insight: "This applies directly to EU markets. As operators in the UK and Europe become more sophisticated about their data and customer value, they have more leverage over every tech vendor they work with — including POS providers. Tebi's positioning: 'Your data is your asset. Tebi helps you own it.'"
+          title:"Reservation platforms shifting — now paying restaurants referral fees",
+          source:"Expedite",
+          url:"https://www.expedite.news/p/why-reservations-platforms-pay-restaurants",
+          body:"OpenTable and Resy are increasingly paying restaurants referral fees rather than only charging them — evidence that the power dynamic between tech vendors and operators is shifting. Platforms need the restaurant inventory more than ever. Operators who understand their data have more leverage.",
+          quote:null,
+          insight:"This dynamic is EU-relevant. As UK/EU operators become more data-savvy, they have growing leverage over every vendor they work with. Tebi's positioning: 'Your customer data is your asset — and Tebi helps you own it, not rent it from a platform.'"
         }
       ]
-    },
-    // ── US SECTIONS ──────────────────────────────────────────────────────────
-    {
-      id: "us-funding", icon: "💰", title: "Funding & New Entrants", region: "us",
-      stories: [
-        {
-          title: "allO raises $14M Series A — AI-native OS for restaurants",
-          source: "Pulse 2.0",
-          body: "allO has closed a $14 million Series A to build an AI-native operating system for restaurant operators, automating back-of-house workflows, scheduling, inventory, and ordering. Currently focused on the US independent and small chain market.",
-          quote: "Technology designed to help restaurant operators automate and streamline daily operations.",
-          usSignal: "allO's full-stack OS positioning is the US version of what Tebi is building. $14M in funding means aggressive US GTM over the next 18 months. If they try to expand to EU (as many US restaurant tech players have), Tebi needs to already own the independent segment narrative in key EU markets. Monitor their job postings for EU/UK hires as an early signal."
-        },
-        {
-          title: "SpotOn opens Profit AI beta — margin intelligence for SMBs",
-          source: "Verdict Food Service",
-          body: "SpotOn has opened beta access to 'Profit AI' — giving restaurant operators AI-powered visibility into margin drivers across menu mix, labour costs, and waste. Targets SMB restaurants and small chains in the US.",
-          quote: null,
-          usSignal: "AI-powered profitability insights are becoming table stakes in the US SMB segment. This will reach EU operator expectations within 12–18 months. Tebi should be building smart cost tracking, labour alerts, and end-of-day margin insights now — before EU operators start asking for them by name."
-        }
-      ]
-    },
-    {
-      id: "us-loyalty", icon: "💳", title: "Loyalty & Guest Engagement", region: "us",
-      stories: [
-        {
-          title: "Forbes: Can loyalty and Gen Z save independent restaurants?",
-          source: "Forbes",
-          body: "Forbes argues US independents are falling behind chains on loyalty, but platforms like Blackbird are trying to level the playing field with simplified, Gen Z-friendly programmes that don't require complex POS integrations.",
-          quote: "Restaurant loyalty programs need an overhaul. Independents often have a tough time competing with giants.",
-          usSignal: "The US loyalty gap between chains and independents mirrors what EU operators face. Blackbird is US-only for now — if they or a copycat targets EU, Tebi's POS-native loyalty is the defensive moat. 'No extra app, no extra login — loyalty built into your Tebi' is a message that will land as this pressure reaches EU operators."
-        },
-        {
-          title: "Chipotle: 'Loyalty 4.0' — conversations, not points",
-          source: "Restaurant Business",
-          body: "Chipotle's CSO/CTO declared the industry is entering 'loyalty 4.0' — shifting from transactional points to personalised, data-driven two-way guest engagement. Chains are redefining what loyalty means.",
-          quote: null,
-          usSignal: "What chains define today, independents are measured against tomorrow. EU operators will face the same 'loyalty 4.0' expectation shift within 1–2 years. Tebi should think beyond stamps and points — towards a regulars intelligence layer that helps owners recognise and communicate with their best customers."
-        },
-        {
-          title: "CX Dive: Regulars keep restaurants afloat",
-          source: "CX Dive",
-          body: "New CX research confirms regulars — not one-off visitors — drive financial stability for independent restaurants. Consistent, experience-driven service drives return visits more than discounts or loyalty programmes.",
-          quote: null,
-          usSignal: "This data is market-agnostic — EU operators would say the same. A 'Your regulars' dashboard in Tebi (visit frequency, spend, churn alerts) would resonate directly with EU merchants. Strong product feature direction."
-        }
-      ]
-    },
-    {
-      id: "us-ai", icon: "🤖", title: "AI & Back Office", region: "us",
-      stories: [
-        {
-          title: "NRN: Cash Out, Tech In — back office is the real AI battleground",
-          source: "Nation's Restaurant News",
-          body: "NRN argues the real transformation for most US operators is in the back office — food cost management, scheduling, inventory, and cash reconciliation — not AI robots and voice ordering.",
-          quote: "AI is dominating the restaurant tech conversation but for most operators, the more pressing transformation is happening one layer below the hype.",
-          usSignal: "The US back-office AI narrative is 12–18 months ahead of EU. EU operators will hit the same wall. Tebi's messaging opportunity: 'While everyone's talking about AI robots, we're building the AI that saves you money tomorrow morning — in your kitchen and your books.' Get that story right now, in advance of the EU wave."
-        },
-        {
-          title: "NRA Show 2026: Wave of new AI tools floods the market",
-          source: "Restaurant Business / QSR Web",
-          body: "The National Restaurant Association Show in Chicago featured a surge of new AI tools across every category: inventory, demand forecasting, voice ordering, scheduling automation, and customer feedback analysis. Springtime always triggers a vendor launch wave.",
-          quote: null,
-          usSignal: "Tool fatigue will hit EU operators in 2–3 years as the same vendors expand internationally. Tebi's integrated platform (one login, not ten subscriptions) becomes a stronger value proposition as the landscape fragments. Build the 'one platform' story now."
-        }
-      ]
-    },
-    {
-      id: "us-ma", icon: "🏗️", title: "US M&A & Platform Moves", region: "us",
-      stories: [
-        {
-          title: "PAR Technology: Legacy vendor becoming a vertical AI platform",
-          source: "Seeking Alpha",
-          body: "PAR Technology is repositioning from a POS hardware company into a 'vertical AI-enabled software platform for multi-unit commerce.' Analysts say the market is undervaluing this transition.",
-          quote: "PAR Technology is evolving from a legacy restaurant tech vendor to a vertical AI-enabled software platform for multi-unit commerce.",
-          usSignal: "PAR operates in the US multi-unit / mid-market space. Their AI-platform pivot shows the direction the whole sector is moving. Tebi's advantage: building AI-first, not retrofitting. If PAR expands to EU or acquires a European player, that changes the competitive map. Worth monitoring."
-        },
-        {
-          title: "McDonald's Next: AI drive-thrus and connected operations",
-          source: "Restaurant Business / Bloomberg",
-          body: "McDonald's unveiled its 'McDonald's Next' global growth strategy — AI drive-thru ordering (giving voice AI another shot), connected kitchen operations, and experience upgrades designed to make fast food feel more premium.",
-          quote: null,
-          usSignal: "McDonald's is a global brand — what they deploy in the US rolls to EU franchisees within 12–24 months. The 'connected operations' framing (kitchen + front of house + management dashboard as one system) sets the expectation that EU small chains will measure their POS against. Tebi's answer needs to be ready."
-        }
-      ]
-    },
-    {
-      id: "us-labour", icon: "⚠️", title: "Labour & AI Governance", region: "us",
-      stories: [
-        {
-          title: "NYC food service workers secure AI protections in new contract",
-          source: "UFCW International",
-          body: "RWDSU/UFCW Local 1102 members at Chartwells/Compass Group negotiated AI protections into their labour contract — an early signal that foodservice workers are pushing back on unchecked AI deployment in operations.",
-          quote: null,
-          usSignal: "The EU AI Act is already creating this pressure in Europe — more formally than US union contracts. EU restaurant operators using AI tools for scheduling, ordering, or customer interactions will face increasing scrutiny. Tebi should position AI features as 'tools that help your team,' not 'tools that replace your team.' This is especially important in EU markets with stronger worker protections."
-        }
-      ]
-    },
-    // ── GLOBAL ───────────────────────────────────────────────────────────────
-    {
-      id: "marketing", icon: "🎯", title: "Product Marketing Intelligence", region: "global",
-      pm: [
-        {opp: "EU direct ordering — own the 27% narrative", action: "European operators pay 27%+ to Deliveroo/Just Eat/Uber Eats. Build a market-specific commission savings calculator for UK, DE, FR. Tebi's direct ordering pitch should lead with this number."},
-        {opp: "EU competitive moat vs. CHR Group", action: "CHR Group is building an integrated EU stack via acquisition. Tebi's counter-positioning: purpose-built for independents (1–5 locations), not retrofitted from larger chains. Make that specificity a feature, not a limitation."},
-        {opp: "Loyalty built-in, not bolt-on", action: "Blackbird and others are US-only today. Get Tebi's loyalty story sharp before they, or a copycat, lands in EU. 'No extra app. No extra login. Loyalty that lives in your Tebi.'"},
-        {opp: "Back-office AI — EU readiness ahead of wave", action: "The US back-office AI wave hits EU in 12–18 months. 'The AI that saves you money tomorrow morning — in your kitchen and your books.' Build the feature and the story now."},
-        {opp: "Regulars intelligence — universal pain point", action: "CX data is market-agnostic: regulars drive stability. A 'Your regulars' dashboard (visit frequency, average spend, churn alerts) resonates with EU merchants immediately."},
-        {opp: "One platform vs. tool fatigue", action: "EU tool fragmentation is 2–3 years behind US. Get the 'stop juggling 7 apps' message in place now, so Tebi is the obvious choice when EU operators hit the wall."},
-      ],
-      stories: []
     }
+  ],
+  usSignals:[
+    {icon:"🤖",title:"SpotOn Profit AI open beta — proactive margin recommendations built into POS",source:"BusinessWire",url:"https://www.businesswire.com/news/home/20260602225359/en/SpotOn-Introduces-Profit-AI-Delivering-Proactive-Profit-Recommendations-to-Independent-Restaurants",body:"Available June 2 to SpotOn US clients. Analyses sales, labour, accounting + external signals (weather) to surface '3-part recommendations': what changed, why, what to do. Beta participant The Breakfast Brothers increased beverage spend 5% from a single AI suggestion.",watch:"AI-powered profitability insights are becoming table stakes for US SMB POS. EU operators will expect this within 12–18 months. Tebi should build smart cost tracking and end-of-day margin insights now — ahead of that expectation arriving."},
+    {icon:"💳",title:"Chipotle 'Rewards on Repeat' — loyalty-linked guests return at 30% vs 7% baseline",source:"Chipotle Newsroom / Restaurant Business",url:"https://newsroom.chipotle.com/2026-04-13-CHIPOTLE-RELAUNCHES-REWARDS-WITH-REWARDS-ON-REPEAT,-DELIVERING-MORE-VALUE-WITHOUT-TRADE-OFFS",body:"April 2026 relaunch with 21M active members. Summer of Extras (June–August) driving 25% growth in daily sign-ups. Key stat: loyalty programme members return at 30% rate vs 7% for non-members. Up to 50% of volume can come from just 7% of guests.",watch:"The loyalty ROI data is market-agnostic. A 'Your regulars' dashboard for Tebi merchants — showing visit frequency, average spend, and a flag when a regular hasn't been back in 3 weeks — would be immediately compelling to EU independent operators."},
+    {icon:"🐦",title:"Blackbird at 1,000+ US restaurants — blockchain-native loyalty + 2% payment network",source:"Restaurant Business",url:"https://www.restaurantbusinessonline.com/technology/restaurant-loyalty-app-blackbird-launches-payment-network",body:"Built by Resy co-founder Ben Leventhal. Launched Blackbird Pay (2% flat fee vs 2.9–3.3% standard) and $FLY loyalty currency. Currently US-only across 9 cities including NYC, LA, SF.",watch:"Blackbird is US-only today but the 2% payment model is highly disruptive. If this (or a European copycat) lands in EU, it changes the economics for merchants. Tebi should monitor and have a payments cost story ready."},
+    {icon:"🏗️",title:"PAR Technology launches PAR Intelligence — agentic AI OS for multi-unit operators",source:"BusinessWire / QSR Web",url:"https://www.businesswire.com/news/home/20260407824579/en/PAR-Technology-Announces-PAR-Intelligence-Establishing-the-Agentic-OS-for-Multi-Unit-Operators",body:"April 2026. Draws on 12B annual transactions, 640M customer profiles, 150,000 locations. Agents for Insights, Offers, and Developer Assist. CEO: 'The average profitability gap between best and worst stores is 3.6x.' FY2026 guidance: $500–515M revenue.",watch:"PAR targets enterprise multi-unit (50+ locations) — not Tebi's market. But the 'agentic AI layer woven through the platform' framing is where all restaurant tech is heading. Tebi's version for independents should be simpler, not absent."},
+    {icon:"🍟",title:"McDonald's > NEXT — ArchIQ AI OS, voice drive-thru with Google, multi-lane expansion",source:"CNBC / Restaurant Technology News",url:"https://restauranttechnologynews.com/2026/06/mcdonalds-turns-to-connected-operations-ai-and-automation-to-drive-its-next-phase-of-innovation/",body:"Unveiled at biennial Worldwide Convention. ArchIQ AI operating system. Voice AI drive-thru (nicknamed 'Archy') tested with Google at 5 locations. AI Accuracy Scales deployed across thousands of drive-thrus. Multi-lane drive-thrus rolling out nationwide by 2027.",watch:"McDonald's > NEXT deploys in EU franchises 12–24 months after US rollout. The 'connected operations' expectation — kitchen, front of house, and analytics linked as one — will filter down to what EU small chains measure their POS against. Tebi's answer to 'connected ops for independents' needs to be clear."},
+    {icon:"⚠️",title:"NYC food service workers win AI protections in labour contract",source:"UFCW International",url:"https://www.ufcw.org/actions/victories/food-service-workers-in-new-york-secure-ai-protections-with-new-contract/",body:"RWDSU/UFCW Local 1102 at Iona University negotiated protections against unchecked AI deployment in foodservice operations — a first in the industry.",watch:"The EU AI Act already creates this pressure formally. Tebi should always position AI features as 'tools that support your team' not 'tools that replace them' — especially important in EU markets with stronger worker protections."},
+  ],
+  pm:[
+    {opp:"Build the allO competitive answer",action:"allO is Tebi's most direct EU competitor — Munich-based, 1,000+ locations, AI-native OS, expanding now. Run a deep competitive analysis. Key battleground: simplicity for true independents vs allO's full-stack complexity. Tebi's message: 'Built for the owner who runs the floor, not the ops team that manages 50 locations.'",url:"https://www.eu-startups.com/2026/05/munichs-allo-raises-e12-million-series-a-to-expand-its-ai-operating-system-for-restaurants-across-europe/"},
+    {opp:"Own the delivery commission narrative in EU",action:"Commission savings calculator — specific to UK (Deliveroo/Just Eat), DE (Lieferando/Uber Eats), FR (Uber Eats/Deliveroo). Show a real operator how much they lose per year. Direct ordering as the answer. 'Stop paying 27% to Deliveroo — own your orders.'",url:"https://rezku.com/blog/third-party-delivery-fees-in-2026-what-doordash-uber-eats-grubhub-really-cost-restaurants/"},
+    {opp:"Regulars intelligence — highest-ROI loyalty feature",action:"Chipotle data: loyalty members return at 4x the rate of non-members. 7% of guests drive 50% of volume. A 'Your regulars' dashboard for Tebi merchants (visit frequency, spend, 3-week churn alert) is immediately compelling and EU-relevant. No blockchain required.",url:"https://newsroom.chipotle.com/2026-04-13-CHIPOTLE-RELAUNCHES-REWARDS-WITH-REWARDS-ON-REPEAT,-DELIVERING-MORE-VALUE-WITHOUT-TRADE-OFFS"},
+    {opp:"Back-office AI — build it before EU operators ask",action:"SpotOn Profit AI sets the US bar: proactive, '3-part' recommendations (what changed, why, what to do). EU operators will expect this in 12–18 months. Smart cost tracking, labour alerts, and end-of-day margin insights. Messaging: 'The AI that pays for itself by Monday morning.'",url:"https://www.businesswire.com/news/home/20260602225359/en/SpotOn-Introduces-Profit-AI-Delivering-Proactive-Profit-Recommendations-to-Independent-Restaurants"},
+    {opp:"Position against CHR Group consolidation",action:"CHR targets enterprise chains (McDonald's, Starbucks). Tebi targets independents. Make that specificity a feature: 'Built for the owner who's on the floor, not the compliance team managing 500 sites.' PE-backed consolidators moving into EU foodservice tech are noise for Tebi's customers — turn that into a trust message.",url:"https://www.prnewswire.com/news-releases/chr-group-acquires-rmoni-and-andy-to-help-establish-itself-as-a-leading-digital-partner-for-the-foodservice-industry-302787026.html"},
+    {opp:"Add EU-specific Google Alerts to enrich future editions",action:"Current alerts are US-weighted. Add: 'restaurant technology' Europe — and 'hospitality tech' UK OR Germany OR France OR Spain OR Netherlands. 30 seconds at google.com/alerts. Will significantly improve EU coverage from next Monday.",url:null},
   ]
 }];
 
-// ── RENDER ENGINE ─────────────────────────────────────────────────────────────
-function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-function buildTabs() {
-  const nav = document.getElementById('weekNav');
-  WEEKS.slice().reverse().forEach((w, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'week-tab' + (i === 0 ? ' active' : '');
-    btn.textContent = w.label;
-    btn.dataset.id = w.id;
-    btn.onclick = () => switchWeek(w.id);
-    nav.appendChild(btn);
+function buildTabs(){
+  const nav=document.getElementById('weekNav');
+  WEEKS.slice().reverse().forEach((w,i)=>{
+    const b=document.createElement('button');
+    b.className='week-tab'+(i===0?' active':'');
+    b.textContent=w.label; b.dataset.id=w.id;
+    b.onclick=()=>switchWeek(w.id); nav.appendChild(b);
   });
 }
 
-function buildSidebar(week) {
-  const inner = document.getElementById('sidebarInner');
-  inner.innerHTML = '';
-  const regions = [
-    {key: 'eu', label: '🇪🇺 EU Intelligence', cls: 'sidebar-eu'},
-    {key: 'us', label: '🇺🇸 US Signals', cls: 'sidebar-us'},
-    {key: 'global', label: 'Strategic', cls: 'sidebar-global'},
-  ];
-  regions.forEach(({key, label, cls}) => {
-    const secs = week.sections.filter(s => s.region === key);
-    if (!secs.length) return;
-    const grp = document.createElement('div');
-    const lbl = document.createElement('div');
-    lbl.className = 'sidebar-group-label';
-    lbl.textContent = label;
-    grp.appendChild(lbl);
-    const links = document.createElement('div');
-    links.className = 'sidebar-links ' + cls;
-    secs.forEach(s => {
-      const a = document.createElement('a');
-      a.className = 'sidebar-link';
-      a.href = '#' + week.id + '-' + s.id;
-      a.innerHTML = '<span style="font-size:13px">' + s.icon + '</span> ' + esc(s.title);
-      a.onclick = () => { document.querySelectorAll('.sidebar-link').forEach(x => x.classList.remove('active')); a.classList.add('active'); };
+function buildSidebar(week){
+  const inner=document.getElementById('sidebarInner');
+  inner.innerHTML='';
+  // EU
+  if(week.euSections&&week.euSections.length){
+    const g=document.createElement('div');
+    g.innerHTML='<div class="sb-group-label">🇪🇺 EU Intelligence</div>';
+    const links=document.createElement('div'); links.className='sb-links';
+    week.euSections.forEach(s=>{
+      const a=document.createElement('a'); a.className='sb-link'; a.href='#'+week.id+'-'+s.id;
+      a.innerHTML='<span style="font-size:13px">'+s.icon+'</span> '+esc(s.title);
+      a.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');};
       links.appendChild(a);
-    });
-    grp.appendChild(links);
-    inner.appendChild(grp);
-  });
+    }); g.appendChild(links); inner.appendChild(g);
+  }
+  // US
+  if(week.usSignals&&week.usSignals.length){
+    const g=document.createElement('div');
+    g.innerHTML='<div class="sb-group-label">🇺🇸 US Signals</div>';
+    const a=document.createElement('a'); a.className='sb-link'; a.href='#'+week.id+'-us';
+    a.innerHTML='<span style="font-size:13px">📡</span> This week\'s signals ('+week.usSignals.length+')';
+    a.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');};
+    const links=document.createElement('div'); links.className='sb-links';
+    links.appendChild(a); g.appendChild(links); inner.appendChild(g);
+  }
+  // PM
+  const g2=document.createElement('div');
+  g2.innerHTML='<div class="sb-group-label">Strategic</div>';
+  const a2=document.createElement('a'); a2.className='sb-link'; a2.href='#'+week.id+'-pm';
+  a2.innerHTML='<span style="font-size:13px">🎯</span> Product Marketing';
+  a2.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a2.classList.add('active');};
+  const links2=document.createElement('div'); links2.className='sb-links'; links2.appendChild(a2);
+  g2.appendChild(links2); inner.appendChild(g2);
 }
 
-function buildWeekPane(week) {
-  const pane = document.createElement('div');
-  pane.className = 'week-pane';
-  pane.id = 'pane-' + week.id;
+function buildWeekPane(week){
+  const pane=document.createElement('div');
+  pane.className='week-pane'; pane.id='pane-'+week.id;
 
   // Hero
-  const storyCount = week.sections.reduce((a, s) => a + (s.stories||[]).length, 0);
-  const euCount = week.sections.filter(s => s.region === 'eu').reduce((a, s) => a + (s.stories||[]).length, 0);
-  pane.innerHTML = `<div class="hero">
+  const euStories=(week.euSections||[]).reduce((a,s)=>a+(s.stories||[]).length,0);
+  pane.innerHTML=`<div class="hero">
     <div class="hero-eyebrow">Restaurant Tech Intelligence &middot; ${esc(week.dateRange)}</div>
     <div class="hero-title">Weekly Update</div>
-    <div class="hero-sub">${euCount} EU stories &middot; ${storyCount - euCount} US signals &middot; 6 positioning opportunities</div>
-    <div class="hero-tags">${week.tags.map(t => '<span class="hero-tag">' + esc(t) + '</span>').join('')}</div>
+    <div class="hero-sub">${euStories} EU stories &middot; ${(week.usSignals||[]).length} US signals &middot; ${(week.pm||[]).length} positioning opportunities</div>
+    <div class="hero-tags">${week.tags.map(t=>'<span class="hero-tag">'+esc(t)+'</span>').join('')}</div>
   </div>`;
 
   // TL;DR
-  let tldrHtml = '<div class="tldr"><div class="tldr-header">&#128204;&nbsp; TL;DR &mdash; This week&rsquo;s signal</div>';
-  week.tldr.forEach(r => {
-    tldrHtml += `<div class="tldr-row"><div class="tldr-theme">${esc(r.theme)}</div><div class="tldr-text">${esc(r.text)}</div></div>`;
-  });
-  tldrHtml += '</div>';
-  pane.innerHTML += tldrHtml;
+  let th='<div class="tldr"><div class="tldr-hdr">📌&nbsp; TL;DR &mdash; This week&rsquo;s signal</div>';
+  week.tldr.forEach(r=>{th+=`<div class="tldr-row ${r.r==='eu'?'tldr-eu':'tldr-us'}"><div class="tldr-theme">${esc(r.theme)}</div><div class="tldr-text">${esc(r.text)}</div></div>`;});
+  th+='</div>'; pane.innerHTML+=th;
 
-  // Render by region
-  const regions = [
-    {key: 'eu', label: '🇪🇺 EU Intelligence', sub: 'Our market — competitors & opportunities', cls: 'eu'},
-    {key: 'us', label: '🇺🇸 US Signals', sub: 'What\'s starting there — watch for EU arrival', cls: 'us'},
-    {key: 'global', label: '🎯 Strategic', sub: '', cls: 'global'},
-  ];
+  // EU region header
+  const euHdr=document.createElement('div'); euHdr.className='region-hdr eu';
+  euHdr.innerHTML='<span class="region-hdr-label">🇪🇺 EU Intelligence</span><div class="region-hdr-line"></div><span class="region-hdr-sub">Our market — competitors &amp; opportunities</span>';
+  pane.appendChild(euHdr);
 
-  regions.forEach(({key, label, sub, cls}) => {
-    const secs = week.sections.filter(s => s.region === key);
-    if (!secs.length) return;
-
-    // Region header
-    const rhDiv = document.createElement('div');
-    rhDiv.className = 'region-header ' + cls;
-    rhDiv.innerHTML = `<span class="region-header-label">${label}</span><div class="region-header-line"></div>${sub ? '<span class="region-header-sub">' + esc(sub) + '</span>' : ''}`;
-    pane.appendChild(rhDiv);
-
-    // EU alert if sparse
-    if (key === 'eu' && euCount < 3) {
-      const banner = document.createElement('div');
-      banner.className = 'alert-banner';
-      banner.innerHTML = '<span class="alert-banner-icon">💡</span><span><strong>EU coverage will grow.</strong> The current Google Alert is US-weighted. Add a Google Alert for <em>"restaurant technology" Europe</em> or <em>hospitality tech UK OR Germany OR France</em> to fill this section with more EU-specific stories each week.</span>';
-      pane.appendChild(banner);
-    }
-
-    // Sections
-    secs.forEach(s => {
-      const sec = document.createElement('div');
-      sec.className = 'section' + (key === 'us' ? ' us-section' : '');
-      sec.id = week.id + '-' + s.id;
-      const hdr = document.createElement('div');
-      hdr.className = 'section-header';
-      hdr.innerHTML = `<span class="section-icon">${s.icon}</span><span class="section-title">${esc(s.title)}</span><span class="section-toggle">&#9662;</span>`;
-      hdr.onclick = () => sec.classList.toggle('collapsed');
-      sec.appendChild(hdr);
-
-      const body = document.createElement('div');
-      body.className = 'section-body';
-
-      if (s.pm && s.pm.length) {
-        let t = '<table class="pm-table"><thead><tr><th style="width:220px">Opportunity</th><th>Suggested positioning / action</th></tr></thead><tbody>';
-        s.pm.forEach(r => { t += `<tr><td><span class="pm-opp">${esc(r.opp)}</span></td><td>${esc(r.action)}</td></tr>`; });
-        t += '</tbody></table>';
-        body.innerHTML = t;
-      }
-
-      (s.stories||[]).forEach(st => {
-        const d = document.createElement('div');
-        d.className = 'story';
-        let h = `<div class="story-meta"><span class="story-title">${esc(st.title)}</span><span class="story-source">${esc(st.source)}</span></div>`;
-        h += `<p class="story-body">${esc(st.body)}</p>`;
-        if (st.quote) h += `<div class="quote">&ldquo;${esc(st.quote)}&rdquo;</div>`;
-        if (st.insight) h += `<div class="insight"><span class="insight-label">&#9889; Tebi insight</span>${esc(st.insight)}</div>`;
-        if (st.usSignal) h += `<div class="us-signal"><span class="us-signal-label">&#128268; EU watch</span>${esc(st.usSignal)}</div>`;
-        d.innerHTML = h;
-        body.appendChild(d);
-      });
-
-      sec.appendChild(body);
-      pane.appendChild(sec);
+  // EU sections
+  (week.euSections||[]).forEach(s=>{
+    const sec=document.createElement('div'); sec.className='section'; sec.id=week.id+'-'+s.id;
+    const hdr=document.createElement('div'); hdr.className='sec-hdr';
+    hdr.innerHTML=`<span class="sec-icon">${s.icon}</span><span class="sec-title">${esc(s.title)}</span><span class="sec-toggle">&#9662;</span>`;
+    hdr.onclick=()=>sec.classList.toggle('collapsed'); sec.appendChild(hdr);
+    const body=document.createElement('div'); body.className='sec-body';
+    (s.stories||[]).forEach(st=>{
+      const d=document.createElement('div'); d.className='story';
+      const titleEl=st.url?`<a class="story-title" href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.title)}</a>`:`<span class="story-title">${esc(st.title)}</span>`;
+      let h=`<div class="story-meta">${titleEl}<span class="story-source">${esc(st.source)}</span></div>`;
+      h+=`<p class="story-body">${esc(st.body)}</p>`;
+      if(st.quote)h+=`<div class="quote">&ldquo;${esc(st.quote)}&rdquo;</div>`;
+      if(st.insight)h+=`<div class="insight"><span class="insight-lbl">⚡ Tebi insight</span>${esc(st.insight)}</div>`;
+      d.innerHTML=h; body.appendChild(d);
     });
+    sec.appendChild(body); pane.appendChild(sec);
   });
+
+  // US region header
+  const usHdr=document.createElement('div'); usHdr.className='region-hdr us';
+  usHdr.innerHTML='<span class="region-hdr-label">🇺🇸 US Signals</span><div class="region-hdr-line"></div><span class="region-hdr-sub">What&rsquo;s starting there — watch for EU arrival</span>';
+  pane.appendChild(usHdr);
+
+  // US signals compact block
+  if(week.usSignals&&week.usSignals.length){
+    const block=document.createElement('div'); block.className='us-signals'; block.id=week.id+'-us';
+    week.usSignals.forEach(sig=>{
+      const card=document.createElement('div'); card.className='us-signal-card';
+      const titleEl=sig.url?`<a class="usc-title" href="${esc(sig.url)}" target="_blank" rel="noopener">${esc(sig.title)}</a>`:`<span class="usc-title">${esc(sig.title)}</span>`;
+      card.innerHTML=`
+        <div class="usc-top"><span class="usc-icon">${sig.icon}</span>${titleEl}</div>
+        <div class="usc-meta"><span class="usc-source">${esc(sig.source)}</span></div>
+        <div class="usc-body">${esc(sig.body)}</div>
+        <div class="usc-watch"><span class="usc-watch-lbl">📡 EU watch</span>${esc(sig.watch)}</div>`;
+      block.appendChild(card);
+    });
+    pane.appendChild(block);
+  }
+
+  // Product marketing header
+  const pmHdr=document.createElement('div'); pmHdr.className='region-hdr global';
+  pmHdr.innerHTML='<span class="region-hdr-label">🎯 Product Marketing</span><div class="region-hdr-line"></div>';
+  pane.appendChild(pmHdr);
+
+  // PM table
+  if(week.pm&&week.pm.length){
+    const sec=document.createElement('div'); sec.className='section'; sec.id=week.id+'-pm';
+    const hdr=document.createElement('div'); hdr.className='sec-hdr';
+    hdr.innerHTML='<span class="sec-icon">🎯</span><span class="sec-title">Positioning Opportunities</span><span class="sec-toggle">&#9662;</span>';
+    hdr.onclick=()=>sec.classList.toggle('collapsed'); sec.appendChild(hdr);
+    const body=document.createElement('div'); body.className='sec-body';
+    let t='<table class="pm-table"><thead><tr><th style="width:220px">Opportunity</th><th>Suggested positioning / action</th></tr></thead><tbody>';
+    week.pm.forEach(r=>{
+      const src=r.url?`<div class="pm-src"><a href="${esc(r.url)}" target="_blank" rel="noopener">Source ↗</a></div>`:'';
+      t+=`<tr><td><span class="pm-opp">${esc(r.opp)}</span>${src}</td><td>${esc(r.action)}</td></tr>`;
+    });
+    t+='</tbody></table>'; body.innerHTML=t;
+    sec.appendChild(body); pane.appendChild(sec);
+  }
 
   return pane;
 }
 
-function switchWeek(id) {
-  document.querySelectorAll('.week-tab').forEach(t => t.classList.toggle('active', t.dataset.id === id));
-  document.querySelectorAll('.week-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + id));
-  const w = WEEKS.find(x => x.id === id);
-  if (w) buildSidebar(w);
-  window.scrollTo({top: 0, behavior: 'smooth'});
+function switchWeek(id){
+  document.querySelectorAll('.week-tab').forEach(t=>t.classList.toggle('active',t.dataset.id===id));
+  document.querySelectorAll('.week-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+id));
+  const w=WEEKS.find(x=>x.id===id); if(w)buildSidebar(w);
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function init() {
+function init(){
   buildTabs();
-  const main = document.getElementById('mainContent');
-  WEEKS.slice().reverse().forEach((w, i) => {
-    const pane = buildWeekPane(w);
-    if (i === 0) pane.classList.add('active');
-    main.appendChild(pane);
+  const main=document.getElementById('mainContent');
+  WEEKS.slice().reverse().forEach((w,i)=>{
+    const pane=buildWeekPane(w); if(i===0)pane.classList.add('active'); main.appendChild(pane);
   });
-  const latest = WEEKS.slice().reverse()[0];
-  if (latest) buildSidebar(latest);
+  const latest=WEEKS.slice().reverse()[0]; if(latest)buildSidebar(latest);
 }
-
 init();
 </script>
 </body>
