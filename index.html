@@ -162,7 +162,85 @@ body{font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--in
 </div>
 
 <script>
-const WEEKS = [{
+const WEEKS = [
+{
+  id:"2026-06-08",
+  label:"June 8, 2026",
+  dateRange:"June 5 – June 11, 2026",
+  tags:["Innovorder €20M — EU","AI-native OS race","Back office for the AI era","Loyalty for independents","Delivery commission backlash","Tech vs human touch"],
+  tldr:[
+    {r:"eu",theme:"🇪🇺 Direct competitor",text:"Innovorder (France) raises €20M ($23.2M) led by UL Invest to become 'the European champion of restaurant digitalisation.' Profitable, 40% organic growth, €15M revenue expected in 2026, already live in France, Spain, Italy and Morocco. Second AI-native EU OS funded in two weeks (after allO)."},
+    {r:"eu",theme:"🇪🇺 Consolidation",text:"Investment bank Oaklins and Branded Hospitality are convening operators around 'the next wave of hospitality tech consolidation' — their framing: AI is collapsing point solutions into platforms. The EU restech map is being redrawn around all-in-one."},
+    {r:"eu",theme:"🇪🇺 Economics",text:"A widely-shared operator essay puts the all-in delivery + commission burden at ~27% of order value, arguing the tech to escape it has been 'mature and affordable for years' — operators are only now realising they're allowed to use it."},
+    {r:"us",theme:"🇺🇸 Back office",text:"NRN and PMQ both flag the real 2026 shift is below the AI hype: chains (Hungry Howie's latest) are unifying POS, labour, inventory and accounting into one data layer. Back-office consolidation, not robots, is the actual trend."},
+    {r:"us",theme:"🇺🇸 Loyalty",text:"Forbes asks whether new loyalty models + Gen Z can save independents — spotlighting Blackbird's attempt to give independents the loyalty firepower chains have. Loyalty for the little guy is becoming a category."},
+    {r:"us",theme:"🇺🇸 Tech vs touch",text:"Dave's Hot Chicken says diners 'don't want to talk to robots' and is deliberately slowing AI rollout; a separate Expedite essay warns AI-assisted marketing is making restaurants sound identical. Adoption caution is the counter-narrative to the AI gold rush."},
+  ],
+  euSections:[
+    {
+      id:"eu-competitor", icon:"⚔️", title:"Direct Competitor — Innovorder",
+      stories:[{
+        title:"Innovorder raises €20M to become 'the European champion of restaurant digitalisation'",
+        source:"EU-Startups / Tech.eu",
+        url:"https://www.eu-startups.com/2026/06/profitable-french-scale-up-innovorder-raises-e20-million-to-accelerate-ai-first-restaurant-digitalisation",
+        body:"French restaurant-tech scale-up Innovorder has raised €20M ($23.2M) in a round led by UL Invest, the family office of entrepreneur Laurent Useldinger, combining a capital increase with a buyout of historical investors (Evolem stays on). Founded in 2014, Innovorder runs an all-in-one SaaS covering POS, kiosks, online ordering, QR, its own Innovorder Pay, KDS, back office and Atlas AI reporting. It says it has been profitable since 2024, grows ~40% organically, expects €15M revenue in 2026, and is already active in France, Spain, Italy and Morocco — with a stated goal of pan-European leadership by 2030. It equips France's largest contract caterers (Sodexo, Elior, Compass, API) and commercial brands like La Croissanterie and Amorino.",
+        quote:"With UL Invest, we are giving ourselves the means to become the European champion of restaurant digitalisation. Our ambition is clear: to make Innovorder the benchmark scale-up in European restech.",
+        insight:"Two AI-native, all-in-one EU operating systems funded inside two weeks — allO (€12M, Munich) and now Innovorder (€20M, France). The EU restech land-grab Tebi is in is now visibly capitalised. But note Innovorder's centre of gravity is contract and commercial catering and large brands (Sodexo, Elior) — the enterprise / multi-site end, not the single owner-operator. That is Tebi's wedge: Innovorder is going up-market toward caterers and chains; Tebi should own the independent owner who runs their own floor. Worth a side-by-side teardown of Innovorder Pay vs Tebi's payment proposition, since payments-attached-to-POS is now the standard EU playbook."
+      }]
+    },
+    {
+      id:"eu-consolidation", icon:"🏗️", title:"EU Consolidation & M&A",
+      stories:[
+        {
+          title:"Oaklins + Branded Hospitality convene operators on 'the next wave' of hospitality-tech consolidation",
+          source:"Clarion-Ledger / Detroit Free Press (PR)",
+          url:"https://www.freep.com/press-release/story/198822/branded-hospitality-and-oaklins-desilvaphillips-unite-for-high-stakes-webinar-on-ai-and-restaurant-tech-ma/",
+          body:"Branded Hospitality and investment bank Oaklins DeSilva+Phillips are running a 'Stack & Scale' session positioning restaurant technology at 'a genuine inflection point,' with their core thesis being that AI is collapsing standalone point solutions into consolidated platforms — and that an M&A wave follows. The framing is explicitly aimed at where capital and acquisitions flow next.",
+          quote:"Restaurant technology is at a genuine inflection point. AI is collapsing point solutions...",
+          insight:"This is the macro context behind Innovorder and allO raising back-to-back: the bankers themselves are telling the market that fragmented point tools are dead and platforms win. For Tebi this is validating, not threatening — Tebi is already an all-in-one. The PM takeaway is to lean into 'one system, not seven tabs' messaging now, while the category narrative is being written. Also worth tracking which EU point-solution vendors become acquisition targets — partnership or talent opportunities may surface."
+        },
+        {
+          title:"Pizza Hut reportedly explores a sale after closing ~250 locations",
+          source:"TheStreet",
+          url:"https://www.thestreet.com/restaurants/pizza-hut-might-sell-business-after-closing-250-locations",
+          body:"One of the largest pizza chains is reported to be in talks to sell its business after a wave of roughly 250 closures, underscoring how even scaled brands are under structural pressure in a high-cost environment.",
+          quote:null,
+          insight:"Distress at the top of the market is a recruiting message for the bottom: independents watching big chains shrink want proof they can run leaner and smarter without enterprise overhead. Tebi's angle — 'you don't need a 500-store balance sheet to run a tight, profitable restaurant; you need the right system' — lands well against headlines of chain contraction."
+        }
+      ]
+    },
+    {
+      id:"eu-economics", icon:"💸", title:"EU Market Economics",
+      stories:[
+        {
+          title:"The ~27% tax on every restaurant order — and why operators can finally escape it",
+          source:"The Times of Israel (op-ed)",
+          url:"https://blogs.timesofisrael.com/the-27-tax-on-every-israeli-restaurant-order/",
+          body:"An operator-written essay breaks down how delivery and commission stacks can swallow roughly 27% of an order's value, and argues the most important shift isn't new technology but permission: direct ordering and self-built channels have been viable and affordable for years, and restaurants are only now realising they don't have to hand that margin to aggregators.",
+          quote:"The technology to do this has been mature and affordable for a couple of years now; what's new is restaurants realizing they're allowed to use it.",
+          insight:"This is Tebi's single strongest top-of-funnel narrative and it keeps recurring across markets. The quote is gold for sales decks — it reframes the objection from 'is this hard / new?' to 'you're already allowed to keep this money.' Build the market-specific commission calculator (UK: Deliveroo/Just Eat, DE: Lieferando/Uber Eats, FR: Uber Eats/Deliveroo, ES/IT/NL local players) that shows an operator their annual give-away vs direct ordering at payment-only cost."
+        }
+      ]
+    }
+  ],
+  usSignals:[
+    {icon:"🤖",title:"'Cash Out, Tech In' — the real 2026 shift is the back office, not robots; chains race to unify their data",source:"Nation's Restaurant News / PMQ",url:"https://www.nrn.com/restaurant-operations/cash-out-tech-in-enhancing-the-back-office-for-the-ai-era",body:"NRN argues that beneath the AI headlines, the pressing transformation for most operators is back-office modernisation. PMQ's companion piece on Hungry Howie's shows the pattern: chains are unifying POS, labour, inventory and accounting into a single data layer to build a 'back-office data advantage' that compounds over time.",watch:"Independents are told the back-office data advantage is for chains — that's the opening. Tebi already sits on POS + payments + ordering data in one place. Surfacing simple unified back-office insight (food cost %, labour %, daily margin) for a single owner turns an 'enterprise' advantage into a Tebi default. Build the lightweight version before EU operators are sold the heavy one."},
+    {icon:"💳",title:"Forbes: can new loyalty models + Gen Z save independent restaurants? Blackbird tries to level the field",source:"Forbes",url:"https://www.forbes.com/sites/jefffromm/2026/06/03/can-new-loyalty-rewards-and-gen-z-save-independent-restaurants/",body:"Forbes argues legacy loyalty is broken for independents, who can't match chains' programmes, and profiles Blackbird's attempt to give small operators chain-grade loyalty and a Gen-Z-friendly mechanic. The thesis: retention, not discount-led acquisition, is what keeps independents alive.",watch:"'Loyalty for the little guy' is becoming a named category. Tebi doesn't need blockchain or a points economy — a 'Your regulars' view (visit frequency, average spend, an alert when a regular lapses) delivers the retention outcome Forbes is describing, using data Tebi already holds. This is likely the highest-ROI, lowest-complexity loyalty feature for independents."},
+    {icon:"🙅",title:"Dave's Hot Chicken slows AI because 'diners don't want to talk to robots'; Expedite warns AI marketing makes everyone sound the same",source:"Restaurant Dive / Expedite",url:"https://www.restaurantdive.com/news/daves-hot-chicken-future-technology-strategy-pos-kds-robots/821929/",body:"Dave's Hot Chicken says it deliberately holds back tech that's scalable and cheap when it harms the guest feel — diners don't want to talk to robots. Separately, Kristen Hawley's Expedite essay warns AI-assisted marketing tools are pushing restaurants toward identical, generic messaging.",watch:"The counter-narrative to the AI gold rush is 'tech that supports the experience, not replaces it.' Tebi should position AI features explicitly as back-of-house leverage that frees staff for guests — and avoid anything that makes the merchant sound generic. 'Human hospitality, quietly powered by Tebi' is on-brand and on-trend against the robot backlash."},
+    {icon:"🛡️",title:"As tech stacks expand, cybersecurity becomes a frontline restaurant risk",source:"QSR Magazine",url:"https://www.qsrmagazine.com/story/as-tech-infrastructure-expands-cyber-should-become-a-restaurant-priority/",body:"QSR argues that as restaurants add POS, payments, ordering, loyalty and IoT, their attack surface grows and security can no longer be an afterthought — operators need a proactive, multi-layered posture.",watch:"For an independent, 'more tools = more risk' is real and scary. A consolidated platform is inherently a smaller attack surface than five stitched-together point tools. Tebi can make security a trust feature: one vetted system, PCI-handled payments, fewer logins to leak. Quiet reassurance, not fear-selling."},
+    {icon:"🤝",title:"Grubhub goes everywhere — ordering now lives inside Eater, Beli and Alexa+ under Wonder",source:"Nation's Restaurant News",url:"https://www.nrn.com/restaurant-delivery/diners-can-now-order-grubhub-on-eater-beli-and-more",body:"Under Wonder's ownership, Grubhub is embedding ordering into third-party surfaces — Eater, the Beli dining app, and Alexa+ — so diners can transact wherever they discover food, not just in the Grubhub app.",watch:"Ordering is fragmenting across discovery surfaces (review apps, voice assistants, social). The strategic risk for independents is the aggregator owning the customer relationship at every new touchpoint. Tebi's counter is to keep the operator's own direct channel (web/QR/app) front and centre so discovery-anywhere still routes back to first-party orders and data."},
+    {icon:"🎁",title:"PAR launches PAR Gift — gift cards as a guest-engagement and cash-flow lever",source:"Simply Wall St / PAR",url:"https://simplywall.st/narratives/db3438kt-par-expanding-guest-engagement-will-drive-new-platform-adoption-and-expansion",body:"PAR Technology rolled out PAR Gift, a gift-card solution pitched as a way for restaurants and retailers to drive guest engagement and pull forward cash. It's positioned as a platform-expansion play to deepen merchant stickiness.",watch:"Gift cards are an underrated, low-tech cash-flow and retention tool — pre-paid revenue plus a reason to return. A simple digital gift-card / store-credit feature is well within reach for independents on Tebi and pairs naturally with the regulars/loyalty story, without the complexity of a points programme."},
+  ],
+  pm:[
+    {opp:"Sharpen the 'independent owner vs caterer/chain' wedge",action:"Both EU raises this fortnight (allO, Innovorder) are platform plays, but Innovorder is leaning into contract/commercial catering and large brands (Sodexo, Elior). Make Tebi's specificity explicit: 'Built for the owner who runs the floor — not the catering ops team running 500 covers a day.' Differentiate on simplicity, setup speed, and owner-first UX, not feature parity.",url:"https://www.eu-startups.com/2026/06/profitable-french-scale-up-innovorder-raises-e20-million-to-accelerate-ai-first-restaurant-digitalisation"},
+    {opp:"Lean into 'one system, not seven tabs' while the category narrative is being written",action:"Bankers (Oaklins) are openly telling the market that AI is collapsing point solutions into platforms. Tebi is already all-in-one — claim that ground loudly now. Message: 'The restaurant tech world is consolidating into platforms. Tebi already is one — POS, payments, ordering and back office in a single login.'",url:"https://www.freep.com/press-release/story/198822/branded-hospitality-and-oaklins-desilvaphillips-unite-for-high-stakes-webinar-on-ai-and-restaurant-tech-ma/"},
+    {opp:"Ship the EU delivery-commission calculator",action:"The recurring ~27% commission narrative is Tebi's strongest cold-open. Build a market-specific calculator (UK Deliveroo/Just Eat, DE Lieferando/Uber Eats, FR Uber Eats/Deliveroo, ES/IT/NL) showing annual give-away vs direct ordering at payment-only cost. Hero copy: 'You're already allowed to keep this money.'",url:"https://blogs.timesofisrael.com/the-27-tax-on-every-israeli-restaurant-order/"},
+    {opp:"Bring the 'back-office data advantage' down to the independent",action:"Press is framing unified POS + labour + inventory + accounting as a chain advantage. Tebi already holds POS + payments + ordering data — surface a simple daily margin / food cost % / labour % view for a single owner. Message: 'The data advantage big chains pay millions for — built in, for one restaurant.'",url:"https://www.nrn.com/restaurant-operations/cash-out-tech-in-enhancing-the-back-office-for-the-ai-era"},
+    {opp:"Make 'regulars intelligence' the flagship loyalty feature",action:"Forbes is naming 'loyalty for independents' as a category (Blackbird). Tebi can win it without blockchain/points: a 'Your regulars' dashboard (visit frequency, average spend, lapsed-regular alert) using data Tebi already has. Highest-ROI, lowest-complexity retention play. Pair with a simple digital gift-card feature (cf. PAR Gift).",url:"https://www.forbes.com/sites/jefffromm/2026/06/03/can-new-loyalty-rewards-and-gen-z-save-independent-restaurants/"},
+    {opp:"Own the 'human hospitality, quietly powered' position against the robot backlash",action:"Dave's Hot Chicken slowing AI and the AI-marketing-sameness critique show a real adoption backlash. Position Tebi AI as back-of-house leverage that frees staff for guests — never as guest-facing replacement, and never as generic-content generators. On-brand and counter-cyclical. Bonus trust angle: one consolidated, secure platform is a smaller attack surface than five stitched-together tools.",url:"https://www.restaurantdive.com/news/daves-hot-chicken-future-technology-strategy-pos-kds-robots/821929/"},
+  ]
+},
+{
   id:"2026-06-04",
   label:"June 4, 2026",
   dateRange:"May 29 – June 4, 2026",
