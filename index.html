@@ -1,1 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebi · Restaurant Tech Intelligence</title>
+<style>
+@font-face {
+  font-family: 'Marund';
+  src: url('/Users/giuseppe.leoni/Documents/Claude/Projects/My updates/Marund.otf') format('opentype');
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700&display=swap');
+:root {
+  color-scheme: light;
+  --espresso:#261C0A; --tebi-yellow:#F4E45D; --tebi-yellow-soft:#FBF5C5;
+  --sea-salt:#F0F0EB; --oyster:#E4E2DB;
+  --ink-1:#261C0A; --ink-2:#4A3E2A; --ink-3:#7A6F5C; --ink-4:#A59C8B;
+  --line-1:#E4E2DB; --line-2:#D4D1C6;
+  --font-display:'Marund',Georgia,serif;
+  --font-sans:'Inter Tight',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --radius-xs:6px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px; --radius-xl:14px; --radius-pill:999px;
+  --shadow-1:0 1px 2px rgba(38,28,10,.03);
+  --shadow-2:0 6px 18px rgba(38,28,10,.04),0 1px 2px rgba(38,28,10,.025);
+  --ease-out:cubic-bezier(.16,1,.3,1); --dur:220ms;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--ink-1);background:var(--sea-salt);-webkit-font-smoothing:antialiased;min-height:100vh;}
 
+/* TOPBAR */
+.topbar{background:var(--espresso);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(38,28,10,.18);}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.topbar-logo svg{width:72px;height:auto;fill:var(--tebi-yellow);display:block;}
+.topbar-div{width:1px;height:20px;background:rgba(244,228,93,.25);}
+.topbar-title{font-size:13px;font-weight:500;color:rgba(240,240,235,.75);}
+.topbar-badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(244,228,93,.15);color:rgba(244,228,93,.8);border:1px solid rgba(244,228,93,.2);border-radius:var(--radius-pill);padding:3px 10px;}
+
+/* WEEK NAV */
+.week-nav{background:#fff;border-bottom:1px solid var(--line-1);padding:0 24px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:100;}
+.week-nav::-webkit-scrollbar{display:none;}
+.wnl{font-size:11px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.06em;margin-right:10px;white-space:nowrap;padding:15px 0;}
+.week-tab{font-family:var(--font-sans);padding:15px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink-3);white-space:nowrap;border-bottom:2px solid transparent;transition:all var(--dur) var(--ease-out);}
+.week-tab:hover{color:var(--espresso);}
+.week-tab.active{color:var(--espresso);font-weight:700;border-bottom-color:var(--espresso);}
+
+/* LAYOUT */
+.page{max-width:1080px;margin:0 auto;padding:28px 20px 64px;display:flex;gap:24px;}
+.sidebar{width:210px;flex-shrink:0;}
+.sidebar-inner{position:sticky;top:112px;display:flex;flex-direction:column;gap:16px;}
+.sb-group-label{font-size:10px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.08em;padding:0 4px 6px;}
+.sb-links{display:flex;flex-direction:column;gap:1px;}
+.sb-link{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--radius-sm);font-size:12px;color:var(--ink-2);text-decoration:none;transition:all var(--dur) var(--ease-out);font-weight:500;}
+.sb-link:hover{background:var(--oyster);color:var(--espresso);}
+.sb-link.active{background:var(--tebi-yellow-soft);color:var(--espresso);font-weight:700;}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;}
+.week-pane{display:none;flex-direction:column;gap:16px;}
+.week-pane.active{display:flex;}
+
+/* HERO */
+.hero{background:var(--espresso);border-radius:var(--radius-xl);padding:32px 36px;color:var(--sea-salt);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% -20%,rgba(244,228,93,.12) 0%,transparent 60%);pointer-events:none;}
+.hero-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(244,228,93,.7);margin-bottom:12px;}
+.hero-title{font-family:var(--font-display);font-size:38px;font-weight:500;line-height:1.06;letter-spacing:-.02em;color:var(--sea-salt);margin-bottom:8px;}
+.hero-sub{font-size:13px;color:rgba(240,240,235,.6);margin-bottom:18px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.hero-tag{font-size:12px;font-weight:600;background:rgba(240,240,235,.1);color:var(--sea-salt);border:1px solid rgba(240,240,235,.15);border-radius:var(--radius-pill);padding:4px 12px;}
+
+/* TLDR */
+.tldr{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.tldr-hdr{background:var(--oyster);padding:12px 18px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);border-bottom:1px solid var(--line-2);}
+.tldr-row{display:flex;align-items:flex-start;padding:11px 18px;border-bottom:1px solid var(--line-1);gap:14px;}
+.tldr-row:last-child{border-bottom:none;}
+.tldr-theme{width:150px;flex-shrink:0;font-size:13px;font-weight:700;color:var(--espresso);}
+.tldr-text{font-size:13px;color:var(--ink-2);flex:1;line-height:1.55;}
+.tldr-eu .tldr-theme{color:var(--espresso);}
+.tldr-us .tldr-theme{color:var(--ink-3);}
+
+/* REGION HEADERS */
+.region-hdr{display:flex;align-items:center;gap:12px;padding:6px 0 4px;}
+.region-hdr-label{font-family:var(--font-display);font-size:22px;font-weight:500;color:var(--espresso);letter-spacing:-.01em;}
+.region-hdr-line{flex:1;height:1px;background:var(--line-2);}
+.region-hdr-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-4);white-space:nowrap;}
+.region-hdr.us .region-hdr-label{color:var(--ink-3);font-size:18px;}
+.region-hdr.us .region-hdr-line{background:var(--line-1);}
+
+/* EU SECTIONS */
+.section{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.sec-hdr{display:flex;align-items:center;gap:10px;padding:14px 20px;cursor:pointer;user-select:none;border-bottom:1px solid var(--line-1);transition:background var(--dur) var(--ease-out);}
+.sec-hdr:hover{background:var(--sea-salt);}
+.sec-icon{font-size:17px;}
+.sec-title{font-family:var(--font-display);font-size:19px;font-weight:500;color:var(--espresso);flex:1;letter-spacing:-.01em;}
+.sec-toggle{font-size:11px;color:var(--ink-4);transition:transform var(--dur) var(--ease-out);}
+.sec-body{padding:22px 24px;}
+.section.collapsed .sec-body{display:none;}
+.section.collapsed .sec-toggle{transform:rotate(-90deg);}
+
+/* EU STORIES */
+.story{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line-1);}
+.story:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.story-meta{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.story-title{font-family:var(--font-display);font-size:18px;font-weight:500;color:var(--espresso);line-height:1.15;letter-spacing:-.01em;text-decoration:none;}
+.story-title:hover{text-decoration:underline;text-underline-offset:3px;}
+.story-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--oyster);color:var(--ink-3);border-radius:var(--radius-xs);padding:2px 7px;white-space:nowrap;}
+.story-body{font-size:14px;color:var(--ink-2);line-height:1.65;margin-bottom:10px;}
+.quote{border-left:2px solid var(--espresso);background:var(--sea-salt);padding:10px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-style:italic;font-size:13px;color:var(--ink-2);margin:10px 0;line-height:1.6;}
+.insight{background:var(--tebi-yellow-soft);border:1px solid rgba(244,228,93,.6);border-radius:var(--radius-md);padding:11px 15px;font-size:13px;margin-top:10px;line-height:1.6;color:var(--ink-2);}
+.insight-lbl{font-weight:800;color:var(--espresso);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-right:6px;}
+
+/* US SIGNALS — compact card list */
+.us-signals{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--line-1);overflow:hidden;box-shadow:var(--shadow-1);}
+.us-signal-card{display:flex;flex-direction:column;padding:14px 20px;border-bottom:1px solid var(--line-1);gap:4px;}
+.us-signal-card:last-child{border-bottom:none;}
+.us-signal-card:hover{background:#FAFAFA;}
+.usc-top{display:flex;align-items:flex-start;gap:10px;}
+.usc-icon{font-size:15px;flex-shrink:0;margin-top:2px;}
+.usc-title{font-family:var(--font-display);font-size:15px;font-weight:500;color:var(--ink-1);line-height:1.2;letter-spacing:-.01em;text-decoration:none;flex:1;}
+.usc-title:hover{color:var(--espresso);text-decoration:underline;text-underline-offset:3px;}
+.usc-meta{display:flex;align-items:center;gap:6px;padding-left:25px;}
+.usc-source{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-4);background:var(--oyster);border-radius:var(--radius-xs);padding:1px 6px;}
+.usc-body{font-size:13px;color:var(--ink-3);line-height:1.55;padding-left:25px;}
+.usc-watch{display:flex;align-items:flex-start;gap:6px;padding:8px 10px 8px 25px;background:#F0F1FB;border-radius:var(--radius-sm);margin-top:6px;font-size:12px;color:#2E38B0;line-height:1.5;}
+.usc-watch-lbl{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;margin-right:2px;}
+
+/* PM TABLE */
+.pm-table{width:100%;border-collapse:collapse;font-size:13px;}
+.pm-table th{background:var(--espresso);color:var(--sea-salt);padding:11px 16px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.pm-table td{padding:11px 16px;border-bottom:1px solid var(--line-1);vertical-align:top;line-height:1.55;}
+.pm-table tr:last-child td{border-bottom:none;}
+.pm-table tr:nth-child(even) td{background:var(--sea-salt);}
+.pm-opp{font-weight:700;color:var(--espresso);font-family:var(--font-display);font-size:14px;letter-spacing:-.01em;}
+.pm-src{font-size:11px;color:var(--ink-4);margin-top:3px;}
+.pm-src a{color:var(--ink-3);text-decoration:none;}
+.pm-src a:hover{color:var(--espresso);text-decoration:underline;}
+
+/* ALERT BANNER */
+.alert-banner{background:var(--tebi-yellow-soft);border:1px solid rgba(244,228,93,.7);border-radius:var(--radius-md);padding:12px 16px;font-size:13px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start;}
+
+@media(max-width:720px){.sidebar{display:none;}.page{padding:16px 12px 48px;}.hero{padding:24px 22px;}.hero-title{font-size:28px;}.tldr-theme{width:110px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">
+      <svg viewBox="0 0 500 203.75" xmlns="http://www.w3.org/2000/svg" aria-label="Tebi">
+        <path d="M236.83,52.86c-18.18-10.9-37.16-9.99-37.16-9.99-44.35,0-80.43,36.08-80.43,80.43,0,10.97,2.21,21.45,6.21,30.99.41.98.01,2.12-.93,2.61-4.01,2.1-8.53,3.25-13.2,3.25-15.74,0-28.54-12.81-28.54-28.54v-44.3c0-.99.7-1.84,1.67-2.03,21.68-4.42,36.69-10.79,41.77-13.1,1.04-.47,1.49-1.69,1.03-2.73l-15.18-34.16c-.46-1.04-1.67-1.51-2.71-1.06-3.58,1.54-12.01,4.87-24.01,7.83-1.31.32-2.57-.67-2.57-2.02V5.13c0-1.15-.93-2.07-2.07-2.07h-39.42c-1.15,0-2.07.93-2.07,2.07v40.76c0,1.14-.92,2.06-2.05,2.07-13.19.18-22.54-1.1-26.37-1.75-1.08-.18-2.12.51-2.36,1.58L.05,84.22c-.26,1.15.48,2.29,1.64,2.51,4.9.92,17.96,2.99,35.42,2.74,1.16-.02,2.1.92,2.1,2.07v40.07c0,39.76,32.35,72.12,72.11,72.12,15.02,0,29.37-4.69,41.29-13.01.94-.66,2.19-.68,3.16-.05,12.63,8.26,27.71,13.07,43.9,13.07,34.79,0,64.48-22.2,75.67-53.18.5-1.38,2.44-1.38,2.94,0,11.17,31.01,40.84,53.19,75.7,53.19s65.23-22.7,76.09-54.28c.51-1.49,2.66-1.39,2.99.15,6.48,30.19,32.93,53.06,64.79,54.05,1.17.04,2.15-.9,2.15-2.08v-39.47c0-1.08-.82-1.98-1.9-2.06-12.84-.98-23-11.74-23-24.82V63.76c0-1.15-.93-2.07-2.08-2.07h-39.42c-1.15,0-2.07.93-2.07,2.07v28.73c0,1.71-2.36,2.16-3,.58-11.95-29.44-40.83-50.19-74.55-50.19-12.82,0-24.94,3-35.7,8.34-1.04.51-2.25-.23-2.25-1.39V5.13c0-1.15-.93-2.07-2.07-2.07h-39.42c-1.15,0-2.07.93-2.07,2.07v115.09c0,1.15-.93,2.08-2.08,2.08h-29.76c-1.11.01-2.02.89-2.07,2-.98,20.75-17.25,37.33-37.73,37.93-4.09.12-8.04-.4-11.76-1.46-1.15-.33-1.53-1.76-.69-2.6l60.06-60.06,15.37-15.37c.66-.66.8-1.69.33-2.5-.28-.48-.56-.96-.91-1.53,0,0-7.7-14.63-26.41-25.84h.01ZM171.4,92.98c9.34-9.34,22.5-12.36,33.89-8.93,1.13.34,1.49,1.76.65,2.59l-40.88,40.88c-.84.83-2.26.47-2.59-.65-3.43-11.4-.41-24.56,8.93-33.89ZM355.81,162.22c-22.92,1.05-41.78-17.82-40.73-40.73.92-19.98,17.1-36.15,37.07-37.07,22.91-1.05,41.78,17.82,40.73,40.73-.92,19.97-17.1,36.15-37.07,37.08h0Z"/>
+        <path d="M477.51,36.2c5.53-13.36-.81-28.67-14.17-34.2-13.36-5.53-28.67.81-34.2,14.17-5.53,13.36.81,28.67,14.17,34.2,13.36,5.53,28.67-.81,34.2-14.17Z"/>
+      </svg>
+    </div>
+    <div class="topbar-div"></div>
+    <span class="topbar-title">Restaurant Tech Intelligence</span>
+  </div>
+  <span class="topbar-badge">Internal &middot; Confidential</span>
+</div>
+
+<div class="week-nav" id="weekNav"><span class="wnl">Edition</span></div>
+
+<div class="page">
+  <div class="sidebar"><div class="sidebar-inner" id="sidebarInner"></div></div>
+  <div class="main" id="mainContent"></div>
+</div>
+
+<script>
+const WEEKS = [{
+  id:"2026-06-04",
+  label:"June 4, 2026",
+  dateRange:"May 29 – June 4, 2026",
+  tags:["allO €12M — EU competitor","CHR Group consolidation","Delivery commission 27%+","Chipotle Loyalty 4.0","SpotOn Profit AI"],
+  tldr:[
+    {r:"eu",theme:"🇪🇺 Direct competitor",text:"allO (Munich) raises €12M to expand its AI restaurant OS across Europe — 1,000+ German locations, now pushing internationally. Direct Tebi competitor."},
+    {r:"eu",theme:"🇪🇺 M&A",text:"CHR Group acquires Rmoni + Andy (backed by PSG Equity) — but targets large chains, not independents. Confirms EU market is consolidating."},
+    {r:"eu",theme:"🇪🇺 Economics",text:"Delivery platforms take 15–30% per order in the EU too. Direct ordering costs just 2.9–3.3%. The math is impossible to ignore for independent operators."},
+    {r:"us",theme:"🇺🇸 AI tools",text:"SpotOn Profit AI (open beta June 2) considers weather signals, multi-source data — proactive recommendations, not just reports. Sets a new US SMB bar."},
+    {r:"us",theme:"🇺🇸 Loyalty",text:"Chipotle's 'Rewards on Repeat' relaunch: 21M active members, 25% growth in daily sign-ups. Loyalty-linked guests return at 30% vs 7% baseline."},
+    {r:"us",theme:"🇺🇸 Platform",text:"PAR Intelligence launches as agentic AI OS for multi-unit operators — 150,000 locations, 12B annual transactions. Enterprise signal; Tebi's market is smaller but faster."},
+  ],
+  euSections:[
+    {
+      id:"eu-competitor", icon:"⚔️", title:"Direct Competitor — allO",
+      stories:[{
+        title:"allO raises €12M Series A to expand AI restaurant OS across Europe",
+        source:"EU-Startups / Hospitality Net",
+        url:"https://www.eu-startups.com/2026/05/munichs-allo-raises-e12-million-series-a-to-expand-its-ai-operating-system-for-restaurants-across-europe/",
+        body:"Munich-based allO has raised €12M ($14M) in a Series A led by Zigg Capital to expand its AI-native operating system across Europe. The platform replaces fragmented back-office tools with a unified POS, payments, reservations, delivery, and AI-agent layer. allO currently serves 1,000+ locations in Germany, with 6x location growth and 3.5x revenue growth year-on-year. 30% of new customers come via referrals. They have just launched a Reservation & Ordering Voice Agent — the first of 10+ AI 'digital employees' planned over the next 18 months.",
+        quote:null,
+        insight:"This is Tebi's closest EU competitor right now. allO is an end-to-end OS play targeting independent and small-chain restaurants in Germany and expanding across Europe — exactly Tebi's market. Key differentiators to understand: allO is POS + payments + reservations + delivery + AI agents in one. Tebi needs a clear answer to 'how are you different from allO?' The notable gap: allO's advisory board includes ex-Toast and ex-Starbucks Germany — strong operator credibility. Worth doing a deep competitive analysis."
+      }]
+    },
+    {
+      id:"eu-ma", icon:"🏗️", title:"EU Market Consolidation",
+      stories:[{
+        title:"CHR Group acquires Rmoni and Andy — backed by PSG Equity",
+        source:"PR Newswire / FinSMEs",
+        url:"https://www.prnewswire.com/news-releases/chr-group-acquires-rmoni-and-andy-to-help-establish-itself-as-a-leading-digital-partner-for-the-foodservice-industry-302787026.html",
+        body:"French-headquartered CHR Group (ePackPro + Adoria) has acquired Rmoni (Benelux IoT/sensor monitoring, used by McDonald's and Sodexo) and Andy (Spain, HACCP + ops software for large chains including Starbucks, Popeyes, Domino's). Backed by new investment from PSG Equity, CHR now covers 185,000 users across 28,000 foodservice sites in 50 countries. The focus is squarely on enterprise and multi-site operators.",
+        quote:"CHR has established itself as a leading and highly differentiated platform within the European foodservice ecosystem.",
+        insight:"CHR Group is not a direct Tebi competitor — they serve large chains (McDonald's, Sodexo, Starbucks) with food safety compliance and IoT monitoring. Tebi targets independents (1–5 locations). But the broader consolidation signal matters: PE money (PSG Equity) is flowing into EU foodservice tech, and aggregated platforms are forming. Tebi should watch whether CHR or similar groups eventually move down-market toward independents."
+      }]
+    },
+    {
+      id:"eu-economics", icon:"💸", title:"EU Market Economics",
+      stories:[
+        {
+          title:"Delivery platforms take 15–30% per order — and EU operators are paying the same",
+          source:"Rezku / OPA / Times of Israel",
+          url:"https://rezku.com/blog/third-party-delivery-fees-in-2026-what-doordash-uber-eats-grubhub-really-cost-restaurants/",
+          body:"Third-party delivery commissions run 15–30% in the US, and Deliveroo, Just Eat, and Uber Eats charge comparable rates in EU markets. The structural problem: the average independent restaurant runs on 3–9% net margin, and the platform takes more than that on every delivery order. Shifting just 30% of monthly delivery to direct ordering recovers £30–40K annually for a mid-volume operator. Direct ordering costs just 2.9–3.3% (payment processing only).",
+          quote:"The technology to do this has been mature and affordable for a couple of years now; what's new is restaurants realizing they're allowed to use it.",
+          insight:"This is Tebi's strongest commercial narrative in every EU market. A commission savings calculator — showing a specific restaurant how much they give away per year to Deliveroo or Just Eat, and what they could recover with direct ordering — is a highly concrete top-of-funnel tool. Should be market-specific: UK (Deliveroo/Just Eat), Germany (Lieferando/Uber Eats), France (Uber Eats/Deliveroo). Build this."
+        },
+        {
+          title:"Reservation platforms shifting — now paying restaurants referral fees",
+          source:"Expedite",
+          url:"https://www.expedite.news/p/why-reservations-platforms-pay-restaurants",
+          body:"OpenTable and Resy are increasingly paying restaurants referral fees rather than only charging them — evidence that the power dynamic between tech vendors and operators is shifting. Platforms need the restaurant inventory more than ever. Operators who understand their data have more leverage.",
+          quote:null,
+          insight:"This dynamic is EU-relevant. As UK/EU operators become more data-savvy, they have growing leverage over every vendor they work with. Tebi's positioning: 'Your customer data is your asset — and Tebi helps you own it, not rent it from a platform.'"
+        }
+      ]
+    }
+  ],
+  usSignals:[
+    {icon:"🤖",title:"SpotOn Profit AI open beta — proactive margin recommendations built into POS",source:"BusinessWire",url:"https://www.businesswire.com/news/home/20260602225359/en/SpotOn-Introduces-Profit-AI-Delivering-Proactive-Profit-Recommendations-to-Independent-Restaurants",body:"Available June 2 to SpotOn US clients. Analyses sales, labour, accounting + external signals (weather) to surface '3-part recommendations': what changed, why, what to do. Beta participant The Breakfast Brothers increased beverage spend 5% from a single AI suggestion.",watch:"AI-powered profitability insights are becoming table stakes for US SMB POS. EU operators will expect this within 12–18 months. Tebi should build smart cost tracking and end-of-day margin insights now — ahead of that expectation arriving."},
+    {icon:"💳",title:"Chipotle 'Rewards on Repeat' — loyalty-linked guests return at 30% vs 7% baseline",source:"Chipotle Newsroom / Restaurant Business",url:"https://newsroom.chipotle.com/2026-04-13-CHIPOTLE-RELAUNCHES-REWARDS-WITH-REWARDS-ON-REPEAT,-DELIVERING-MORE-VALUE-WITHOUT-TRADE-OFFS",body:"April 2026 relaunch with 21M active members. Summer of Extras (June–August) driving 25% growth in daily sign-ups. Key stat: loyalty programme members return at 30% rate vs 7% for non-members. Up to 50% of volume can come from just 7% of guests.",watch:"The loyalty ROI data is market-agnostic. A 'Your regulars' dashboard for Tebi merchants — showing visit frequency, average spend, and a flag when a regular hasn't been back in 3 weeks — would be immediately compelling to EU independent operators."},
+    {icon:"🐦",title:"Blackbird at 1,000+ US restaurants — blockchain-native loyalty + 2% payment network",source:"Restaurant Business",url:"https://www.restaurantbusinessonline.com/technology/restaurant-loyalty-app-blackbird-launches-payment-network",body:"Built by Resy co-founder Ben Leventhal. Launched Blackbird Pay (2% flat fee vs 2.9–3.3% standard) and $FLY loyalty currency. Currently US-only across 9 cities including NYC, LA, SF.",watch:"Blackbird is US-only today but the 2% payment model is highly disruptive. If this (or a European copycat) lands in EU, it changes the economics for merchants. Tebi should monitor and have a payments cost story ready."},
+    {icon:"🏗️",title:"PAR Technology launches PAR Intelligence — agentic AI OS for multi-unit operators",source:"BusinessWire / QSR Web",url:"https://www.businesswire.com/news/home/20260407824579/en/PAR-Technology-Announces-PAR-Intelligence-Establishing-the-Agentic-OS-for-Multi-Unit-Operators",body:"April 2026. Draws on 12B annual transactions, 640M customer profiles, 150,000 locations. Agents for Insights, Offers, and Developer Assist. CEO: 'The average profitability gap between best and worst stores is 3.6x.' FY2026 guidance: $500–515M revenue.",watch:"PAR targets enterprise multi-unit (50+ locations) — not Tebi's market. But the 'agentic AI layer woven through the platform' framing is where all restaurant tech is heading. Tebi's version for independents should be simpler, not absent."},
+    {icon:"🍟",title:"McDonald's > NEXT — ArchIQ AI OS, voice drive-thru with Google, multi-lane expansion",source:"CNBC / Restaurant Technology News",url:"https://restauranttechnologynews.com/2026/06/mcdonalds-turns-to-connected-operations-ai-and-automation-to-drive-its-next-phase-of-innovation/",body:"Unveiled at biennial Worldwide Convention. ArchIQ AI operating system. Voice AI drive-thru (nicknamed 'Archy') tested with Google at 5 locations. AI Accuracy Scales deployed across thousands of drive-thrus. Multi-lane drive-thrus rolling out nationwide by 2027.",watch:"McDonald's > NEXT deploys in EU franchises 12–24 months after US rollout. The 'connected operations' expectation — kitchen, front of house, and analytics linked as one — will filter down to what EU small chains measure their POS against. Tebi's answer to 'connected ops for independents' needs to be clear."},
+    {icon:"⚠️",title:"NYC food service workers win AI protections in labour contract",source:"UFCW International",url:"https://www.ufcw.org/actions/victories/food-service-workers-in-new-york-secure-ai-protections-with-new-contract/",body:"RWDSU/UFCW Local 1102 at Iona University negotiated protections against unchecked AI deployment in foodservice operations — a first in the industry.",watch:"The EU AI Act already creates this pressure formally. Tebi should always position AI features as 'tools that support your team' not 'tools that replace them' — especially important in EU markets with stronger worker protections."},
+  ],
+  pm:[
+    {opp:"Build the allO competitive answer",action:"allO is Tebi's most direct EU competitor — Munich-based, 1,000+ locations, AI-native OS, expanding now. Run a deep competitive analysis. Key battleground: simplicity for true independents vs allO's full-stack complexity. Tebi's message: 'Built for the owner who runs the floor, not the ops team that manages 50 locations.'",url:"https://www.eu-startups.com/2026/05/munichs-allo-raises-e12-million-series-a-to-expand-its-ai-operating-system-for-restaurants-across-europe/"},
+    {opp:"Own the delivery commission narrative in EU",action:"Commission savings calculator — specific to UK (Deliveroo/Just Eat), DE (Lieferando/Uber Eats), FR (Uber Eats/Deliveroo). Show a real operator how much they lose per year. Direct ordering as the answer. 'Stop paying 27% to Deliveroo — own your orders.'",url:"https://rezku.com/blog/third-party-delivery-fees-in-2026-what-doordash-uber-eats-grubhub-really-cost-restaurants/"},
+    {opp:"Regulars intelligence — highest-ROI loyalty feature",action:"Chipotle data: loyalty members return at 4x the rate of non-members. 7% of guests drive 50% of volume. A 'Your regulars' dashboard for Tebi merchants (visit frequency, spend, 3-week churn alert) is immediately compelling and EU-relevant. No blockchain required.",url:"https://newsroom.chipotle.com/2026-04-13-CHIPOTLE-RELAUNCHES-REWARDS-WITH-REWARDS-ON-REPEAT,-DELIVERING-MORE-VALUE-WITHOUT-TRADE-OFFS"},
+    {opp:"Back-office AI — build it before EU operators ask",action:"SpotOn Profit AI sets the US bar: proactive, '3-part' recommendations (what changed, why, what to do). EU operators will expect this in 12–18 months. Smart cost tracking, labour alerts, and end-of-day margin insights. Messaging: 'The AI that pays for itself by Monday morning.'",url:"https://www.businesswire.com/news/home/20260602225359/en/SpotOn-Introduces-Profit-AI-Delivering-Proactive-Profit-Recommendations-to-Independent-Restaurants"},
+    {opp:"Position against CHR Group consolidation",action:"CHR targets enterprise chains (McDonald's, Starbucks). Tebi targets independents. Make that specificity a feature: 'Built for the owner who's on the floor, not the compliance team managing 500 sites.' PE-backed consolidators moving into EU foodservice tech are noise for Tebi's customers — turn that into a trust message.",url:"https://www.prnewswire.com/news-releases/chr-group-acquires-rmoni-and-andy-to-help-establish-itself-as-a-leading-digital-partner-for-the-foodservice-industry-302787026.html"},
+    {opp:"Add EU-specific Google Alerts to enrich future editions",action:"Current alerts are US-weighted. Add: 'restaurant technology' Europe — and 'hospitality tech' UK OR Germany OR France OR Spain OR Netherlands. 30 seconds at google.com/alerts. Will significantly improve EU coverage from next Monday.",url:null},
+  ]
+},{
+  id:"2026-06-15",
+  label:"June 15, 2026",
+  dateRange:"June 9 – June 15, 2026",
+  tags:["Yoco buys restaurant OS","DoorDash 'Ask' AI ordering","Toast cash-flow durability","McDonald's ArchIQ voice AI","Zest: receipts > reviews","Tech-overload backlash"],
+  tldr:[
+    {r:"eu",theme:"🇪🇺 Payments → OS",text:"South Africa's Yoco (200,000+ SMBs, $1B/yr processed) made its first acquisition — AI-native restaurant OS Dyner.ai — to climb beyond payments into the operations layer. This is Tebi's exact thesis, validated in another market. Watch European payments players next."},
+    {r:"eu",theme:"🇪🇺 Tech backlash",text:"Restaurant Business: the industry is more tech-enabled than ever, yet the average chain has 7% fewer occasions than in 2019. The enemy isn't too little tech — it's tech sprawl. Tebi is the antidote: one system, not seven subscriptions."},
+    {r:"us",theme:"🇺🇸 AI ordering",text:"DoorDash launched 'Ask DoorDash', an agentic chatbot for ordering, groceries and reservations — and will license it white-label to restaurants and grocers. Nearly half of orders went to restaurants the customer had never tried; carts ran 35% larger."},
+    {r:"us",theme:"🇺🇸 Full-stack rival",text:"Toast Q1: net income $126M (2.3x YoY), $115M free cash flow, 171,000 locations, ARR up 26% to $2.2B. Expanding into back-office, drive-thru and international (Go 3). A full-stack competitor going global and getting profitable."},
+    {r:"us",theme:"🇺🇸 Automation",text:"Wonder's 'infinite bowl' robot (ex-Sweetgreen tech) makes 500 bowls/hr vs ~45 by hand; Marc Lore's 'Wonder Create' lets anyone launch a branded AI-generated restaurant concept for $10/month — 'Shopify on steroids.'"},
+    {r:"us",theme:"🇺🇸 Loyalty & value",text:"Smoothie King's gamified loyalty (PAR Games) drove 2M+ game sessions, 40%+ membership growth and higher checks without discounting — while casual-dining traffic softens. In a value-sensitive market, frequency beats discounts."},
+  ],
+  euSections:[
+    {
+      id:"eu-convergence", icon:"💳", title:"Payments → Operating System Convergence",
+      stories:[{
+        title:"Yoco acquires AI-native restaurant OS Dyner.ai to move beyond payments",
+        source:"ITWeb / TechCabal / Disrupt Africa",
+        url:"https://www.itweb.co.za/article/yoco-buys-ai-native-operating-system-dyner/rxP3jMBEbKP7A2ye",
+        body:"South African fintech Yoco — the preferred payments partner for 200,000+ small businesses, processing over $1B in card payments a year — made its first known acquisition, buying Dyner.ai, an AI-native operating system for restaurants. Dyner unifies inventory, supplier workflows, reporting, margins and day-to-day management, replacing the spreadsheets, WhatsApp groups and paper invoices independents juggle today. Many Dyner customers were already Yoco merchants. Commentators noted Yoco deliberately bought a locally-built platform rather than licensing a US ops system, climbing the value stack into the operations layer 'where competition is thin and AI is genuinely transformative.'",
+        quote:"From our earliest conversations, it was clear that we shared a deep belief in the importance of independent businesses and the role technology can play in helping them thrive. — Carl Wazen, co-founder, Yoco",
+        insight:"This is Tebi's exact playbook playing out in another market: payments is the wedge, but the durable value — and the defensibility — lives in the operations and AI layer that sits on top. The strategic read for Tebi: Tebi was built OS-first, not as a payments app bolting on features later, which is a real differentiator to lean into. The competitive read: every payments player is now climbing into restaurant operations. Watch European payments incumbents — SumUp, Adyen, Lightspeed, Block/Square EU — for similar acquisitions or build-outs. Tebi's window to own 'the operating system for independent hospitality' in Europe is open, but closing."
+      }]
+    },
+    {
+      id:"eu-economics", icon:"💸", title:"Market Economics — the tech-overload backlash",
+      stories:[
+        {
+          title:"Why technology hasn't saved restaurants yet",
+          source:"Restaurant Business",
+          url:"https://www.restaurantbusinessonline.com/technology/why-technology-hasnt-saved-restaurants-yet",
+          body:"Restaurant Business' Tech Check column (Joe Guszkowski) builds on a sharp question from colleague Jonathan Maze: after six years of heavy tech investment — upgraded loyalty, digital menu boards, kiosks, AI inventory counting — industry traffic and profits are still worse than in 2019. The average chain restaurant now has 7% fewer occasions than it did pre-pandemic. The 2020 digital scramble was a lifesaver, but it left operators with fragmentation and tech overload, and AI is adding new complications. The nuance: tech hasn't failed restaurants so much as restaurants have adopted it in a sprawling, disconnected way.",
+          quote:"It is difficult to see exactly where this is taking everybody, because it sure isn't helping generate more traffic. It may, in fact, be costing the industry traffic.",
+          insight:"This is the single strongest macro narrative for Tebi right now. The enemy independent operators face isn't 'not enough tech' — it's tech sprawl: six-to-eight disconnected tools (POS, payments, bookings, delivery, loyalty, accounting) that don't talk to each other and quietly drain money and attention. Tebi's all-in-one OS is the literal antidote. Lead messaging: 'One system, not seven subscriptions.' / 'The fix for tech overload isn't another app — it's fewer.' This reframes Tebi not as 'more software' but as consolidation and simplification, which lands hard with owners who are burned out on logins."
+        },
+        {
+          title:"Demand softens — Buffalo Wild Wings traffic weakening, Cracker Barrel still declining, 'food beats tech'",
+          source:"Bloomberg / CX Dive / XTB",
+          url:"https://www.bloomberg.com/news/articles/2026-06-09/buffalo-wild-wings-owners-say-diner-traffic-is-weakening-ahead-of-parent-s-ipo",
+          body:"Several signals this week point to a value-sensitive consumer. Buffalo Wild Wings franchisees told Bloomberg diner traffic is weakening ahead of parent Inspire's IPO. Cracker Barrel reported rising guest-experience metrics (Google rating up 4% YoY) but still-declining sales. And Cracker Barrel shares surged 32% on strong earnings driven by food and value — prompting an XTB analysis headlined 'Food Better than Tech.' Macro pressure on restaurants remains the backdrop to every tech-buying decision.",
+          quote:null,
+          insight:"Demand is soft and operators are cost- and ROI-obsessed — which shapes how Tebi should sell. Lead with money, not features: commissions recovered from delivery platforms, labour hours saved, regulars retained, no-show fees captured. The 'food beats tech' framing is a useful guardrail: position Tebi as the tech that gets out of the way so the owner can focus on food and guests, not as a shiny novelty. Every feature pitch should answer 'what does this put back in the owner's pocket by Friday?'"
+        }
+      ]
+    }
+  ],
+  usSignals:[
+    {icon:"🤖",title:"DoorDash launches 'Ask DoorDash' agentic chatbot — and will license it white-label to restaurants",source:"CNBC / Bloomberg / TechCrunch",url:"https://www.cnbc.com/2026/06/11/doordash-ai-ordering-automation.html",body:"In-app AI assistant lets customers order food, build grocery carts and book reservations via text, photo or voice (snap a recipe or grocery list, get a cart). Built on OpenAI, Anthropic and Google models. Co-founder Andy Fang says DoorDash will license the tech to grocers, restaurants and retailers to run under their own brands. Early data: nearly half of orders went to restaurants the customer had never tried; chatbot carts ran 35%+ larger and were completed 5x faster.",watch:"Two threats for independents. (1) Discovery and ordering are shifting to AI assistants — being structured and present (clean menus, accurate data) in those systems becomes essential. (2) DoorDash is becoming a tech vendor, not just a delivery channel, encroaching on ordering/ops. Tebi's counter: own your direct channel and your guest data so an aggregator's AI doesn't sit between you and your customer. Expect Uber Eats / Just Eat / Deliveroo to ship EU equivalents within 12–18 months."},
+    {icon:"🏗️",title:"Toast Q1: durable, profitable, expanding into back-office, drive-thru and international",source:"Motley Fool / Yahoo Finance",url:"https://finance.yahoo.com/markets/stocks/articles/toast-tost-cash-flow-gains-194519386.html",body:"Net income $126M (vs $56M YoY), free cash flow $115M, adjusted EBITDA $179M. ARR up 26% to $2.2B, locations up 22% to ~171,000, GPV up 22% to $51.3B. Toast Go 3 handheld launched internationally; drive-thru solution opening new enterprise markets. Management framed the next decade around 'leading the AI transformation for restaurants.'",watch:"Toast is the clearest full-stack competitor — and it's now profitable AND going international (Go 3 launched outside the US). It targets a broader/larger segment than Tebi today, but the international expansion and the 'durable, cash-generative platform' story mean it could enter Tebi's markets. Monitor EU launch signals closely. Tebi's edge remains focus: built for independents and small chains, not enterprise."},
+    {icon:"💳",title:"Zest launches receipts-not-reviews restaurant discovery — transaction data via Plaid",source:"TechCrunch",url:"https://techcrunch.com/2026/06/10/zest-launches-a-restaurant-discovery-app-powered-by-where-people-actually-eat/",body:"Backed by Alexis Ohanian's 776 and Kindred ($1.8M pre-seed), Zest builds a taste profile from users' actual card transactions (imported via Plaid, food/drink only) plus 80M+ reviews. 100,000+ visits in weeks. CEO Mario Gomez-Hall: discovery built on real dining behaviour, not generic ratings. Critics flag privacy concerns and filter-bubble risk.",watch:"The signal: discovery is moving 'from reviews to receipts' — transaction data is becoming the dominant recommendation currency. GDPR makes card-linked discovery much harder to replicate in the EU, but the deeper point is that Tebi merchants already sit on exactly this data for their own guests. The opportunity is internal, not consumer-facing: turn each merchant's transaction history into 'your regulars,' win-back nudges, and visit-frequency insight — no third-party app required."},
+    {icon:"🍟",title:"McDonald's tests 'ArchIQ' AI operating system + Google-powered voice drive-thru ('Archy')",source:"ABC News / Washington Times",url:"https://abcnews.com/GMA/Food/mcdonalds-testing-new-ai-ordering-technology-drive-thrus/story?id=133676487",body:"Unveiled at the Worldwide Convention as part of 'McDonald's NEXT.' ArchIQ is a Google-powered AI OS that takes orders in multiple languages and runs back-of-house operations; voice drive-thru ('Archy') is live at 5 US locations. Every US location is reportedly getting Google Edge Cloud hardware. This is McDonald's second attempt after the 2024 IBM pilot was scrapped over order errors; social reaction is mixed.",watch:"Two takeaways for Tebi. (1) The framing that matters is 'connected operations' — front-of-house, kitchen and analytics as one system — which is exactly the all-in-one story Tebi can tell for independents while enterprises struggle to integrate. (2) McDonald's NEXT typically reaches EU franchises 12–24 months later, resetting what small chains expect their POS to do. Tebi's answer to 'connected ops for independents' should be crisp."},
+    {icon:"🤖",title:"Wonder's 'infinite bowl' robot makes 500 bowls/hr; 'Wonder Create' spins up a branded concept for $10/mo",source:"Fortune",url:"https://fortune.com/2026/06/09/marc-lore-robots-make-500-burrito-bowls-an-hour-a-human-can-make-45/",body:"At Fortune Brainstorm Tech, Marc Lore showed Wonder's robotic kitchen (tech acquired from Sweetgreen, already in 32 locations) making 500 bowls/hr vs ~45 by a human, with no order errors. 'Infinite sauce' and 'infinite beverage' machines are next. 'Wonder Create' lets anyone describe a concept in an AI prompt and get a branded restaurant — name, menu, pricing, photos — in ~2 minutes, launchable for $10/month. Lore calls it 'Shopify on steroids.'",watch:"Long-horizon signal, but strategically important: 'Wonder Create' attacks how new food concepts launch — virtual brands assembled by AI on shared automation. The threat to independents is differentiation and discovery, not kitchen robotics per se. Tebi's defensible ground is the in-person, owner-led hospitality experience and the direct guest relationship — worth sharpening the brand story around what automation can't replicate."},
+    {icon:"💳",title:"Smoothie King's gamified loyalty (PAR Games) lifts checks without discounting",source:"PAR Technology / Business Wire",url:"https://www.businesswire.com/news/home/20260610502971/en/Smoothie-King-Drives-Incremental-Revenue-and-Loyalty-Engagement-with-PAR-Games-in-First-Three-Months",body:"In three months, PAR Games (spin-to-win mechanics inside Punchh, adapting to real-time guest behaviour) drove 2M+ game sessions, 40%+ growth in loyalty memberships, strong reactivation of lapsed members, and a lift in average loyalty check — without blanket offers or deep discounting. CEO Savneet Singh: gamification works best when it responds to real customer behaviour.",watch:"The standout: incremental revenue and frequency without margin-killing discounts — exactly what a value-pressured operator needs. A lightweight gamification layer (streaks, spin-to-win, surprise rewards) on Tebi's loyalty could drive repeat visits without the discount trap. Pair with the 'your regulars' data play for a frequency engine that protects margin."},
+    {icon:"🤖",title:"Red Lobster aims to become 'the most AI' restaurant chain",source:"Yahoo Finance",url:"https://finance.yahoo.com/sectors/technology/articles/red-lobster-ceo-damola-adamolekun-141520319.html",body:"CEO Damola Adamolekun says the chain plans to deploy AI across sales forecasting, food-order planning and administrative functions as part of its post-bankruptcy turnaround. Even a legacy, recently-distressed brand is betting its recovery on AI-driven operations.",watch:"Reinforces that AI back-office is becoming the default expectation, not a differentiator — forecasting, ordering, scheduling. EU independents will hear this drumbeat soon. Tebi should ship proactive, plain-language operational insight (what changed, why, what to do) ahead of the expectation arriving, sized for an owner, not an ops team."},
+    {icon:"🤖",title:"GrubMarket launches a Sales AI Agent for food distributors",source:"PR Newswire",url:"https://www.prnewswire.com/news-releases/grubmarket-announces-sales-ai-agent-that-transforms-prospecting-and-quote-creation-for-food-distributors-302793878.html",body:"GrubMarket introduced an AI agent that automates prospecting and quote creation for food distributors — pushing AI agents into the B2B foodservice supply chain, upstream of the restaurant itself.",watch:"Supplier-side automation is maturing fast. As distributors digitise ordering and quoting, there's an integration opportunity: Tebi could connect merchant inventory/purchasing to supplier systems, reducing the manual ordering and invoice juggling that the Yoco/Dyner story also flagged as a core independent pain point."},
+  ],
+  pm:[
+    {opp:"Lead with 'un-sprawl' — the antidote to tech overload",action:"The Restaurant Business thesis is a gift: more tech, fewer occasions than 2019. Reframe Tebi from 'more software' to consolidation. Core line: 'One system, not seven subscriptions.' Build a simple 'tech stack audit' tool that lets an owner tally their current tools and monthly cost, then shows the single-system alternative. Sells simplicity, savings and sanity at once.",url:"https://www.restaurantbusinessonline.com/technology/why-technology-hasnt-saved-restaurants-yet"},
+    {opp:"Tell the payments→OS story before competitors do",action:"Yoco/Dyner proves the model the market is converging on. Tebi's differentiator: built OS-first, not a card reader that bolted on features. Messaging: 'We didn't add operations to payments — we built the operating system, with payments inside it.' Use this in competitive positioning vs SumUp/Square-style players moving up the stack.",url:"https://www.itweb.co.za/article/yoco-buys-ai-native-operating-system-dyner/rxP3jMBEbKP7A2ye"},
+    {opp:"Turn merchant transaction data into a 'regulars' engine",action:"Zest shows discovery is moving to 'receipts > reviews.' Tebi already holds each merchant's transaction history. Ship a 'Your regulars' view: visit frequency, average spend, and a flag when a regular hasn't returned in 3 weeks, with a one-tap win-back. Highest-ROI loyalty feature, fully GDPR-friendly because it's the merchant's own first-party data.",url:"https://techcrunch.com/2026/06/10/zest-launches-a-restaurant-discovery-app-powered-by-where-people-actually-eat/"},
+    {opp:"Gamified loyalty that lifts frequency without discounts",action:"Smoothie King/PAR drove 40%+ membership growth and higher checks with spin-to-win mechanics — no deep discounting. In a value-sensitive market, this is the right shape of loyalty. Add lightweight gamification (streaks, surprise rewards) to Tebi loyalty. Message: 'Reward loyalty, not margin.'",url:"https://www.businesswire.com/news/home/20260610502971/en/Smoothie-King-Drives-Incremental-Revenue-and-Loyalty-Engagement-with-PAR-Games-in-First-Three-Months"},
+    {opp:"Counter-position against agentic ordering platforms",action:"DoorDash's white-label AI (and Instacart's enterprise push) means aggregators increasingly sit between restaurants and guests, now as tech vendors too. Tebi's stance: own your channel, your data, your guest relationship. 'When everyone's ordering through an AI, make sure it's yours.' Frame direct ordering as protection against disintermediation, not just commission savings.",url:"https://www.cnbc.com/2026/06/11/doordash-ai-ordering-automation.html"},
+    {opp:"Fix the US-skewed alert feed to sharpen EU intelligence",action:"This week's Google Alerts were again almost entirely US (DoorDash, Toast, McDonald's, Wonder). The strongest EU-relevant story (Yoco/Dyner) surfaced only via a single Africa-focused result. Add alerts: 'restaurant technology' Europe; 'hospitality tech' UK OR Germany OR France OR Spain OR Netherlands; and named EU players (allO, SumUp, Lightspeed, Sunday, Rosetta). ~2 minutes at google.com/alerts; materially improves EU coverage next Monday.",url:null},
+  ]
+},{
+  id:"2026-06-29",
+  label:"June 29, 2026",
+  dateRange:"June 23 – June 29, 2026",
+  tags:["Foodics buys Greek AI Norma","sunday: QR pay, 80M diners","3 tech fads that faded","Miso buys Zume IP","AI phone receptionists go retail","Closures back to 2019"],
+  tldr:[
+    {r:"eu",theme:"🇪🇺 Payments → AI",text:"MENA POS leader Foodics completed its full buyout of Greek hospitality-AI firm Norma, folding it into a new AI division funded from a $100M AI war chest — to ship agentic AI for restaurant operators. Two weeks running, a payments player has climbed into the AI-ops layer. Tebi's exact thesis."},
+    {r:"eu",theme:"🇪🇺 EU fintech",text:"French-born sunday — scan-to-pay QR for restaurants, 80M diners, 3,000+ venues across France/UK/US, $4B+ processed a year — raised a $21M Series B to keep killing the paper check. Payments-as-wedge, EU-grown, but a thin layer, not an OS."},
+    {r:"eu",theme:"🇪🇺 Fundamentals > fads",text:"Restaurant Business buried three over-hyped tech fads — dynamic pricing, meal subscriptions, hot-food vending. The buyer's lesson: invest in the boring fundamentals that compound, not the shiny thing of the year."},
+    {r:"us",theme:"🇺🇸 Automation M&A",text:"Flippy-maker Miso Robotics bought Zume Pizza's tech and 300+ patents (Zume raised ~$450M, hit a $2B valuation, then folded) — now the food industry's largest robotics patent holder. Automation is consolidating, not dying — but it's still an enterprise game."},
+    {r:"us",theme:"🇺🇸 Voice AI",text:"AI phone receptionists are going commercial — Charleston's Katsubō built 'Kat' on its 'Noodl' system, now to be sold to other restaurants. 43% of restaurant calls go unanswered at peak. The most independent-relevant AI trend this week."},
+    {r:"us",theme:"🇺🇸 Economics",text:"NRN: 33 Top 500 chains closed 10%+ of their units in 2025 (near 2019's 35) as relief money ran out. The industry 'ebbs and flows' — but every closure is a buyer who chose the wrong tools, or none."},
+  ],
+  euSections:[
+    {
+      id:"eu-convergence", icon:"💳", title:"Payments → AI & Operations Convergence",
+      stories:[
+        {
+          title:"Foodics completes full acquisition of Greek AI firm Norma to build agentic AI for restaurants",
+          source:"Foodics / Fast Company ME / GreekReporter",
+          url:"https://www.foodics.com/press/foodics-completes-full-acquisition-of-norma-a-greek-data-intelligence-company-expanding-its-dedicated-ai-division/",
+          body:"Riyadh-based Foodics — the leading restaurant operations and payments platform in MENA, with 40,000+ branches and over $12B in GMV — completed its 100% buyout of Norma AI, a Greece-based hospitality-AI company, in a seven-figure deal funded from a $100M AI war chest. Norma built the first natural-language BI app for hospitality (ask a question in plain language, get instant answers and dashboards) and is already live in 10,000+ Foodics branches. Its team now anchors a dedicated Foodics AI division focused on agentic AI for restaurant operations. The deal follows Foodics' purchase of UK ordering platform SoloVenture and stakes in an SME accounting tool and an F&B supply-chain platform.",
+          quote:"As the industry grew more complex, so did the data — and turning that data into fast, confident decisions became one of the biggest challenges operators face. — Ahmad AlZaini, CEO, Foodics",
+          insight:"Second week running, a payments/POS platform is buying its way up into the AI-and-operations layer — Yoco/Dyner last week, Foodics/Norma this week. The pattern is now unmistakable: card-reader and POS players see the durable value sitting in the intelligence layer on top. Two reads for Tebi. (1) Validation: Tebi was built OS-first with payments inside, not a payments app bolting on AI later — lean into that. (2) Urgency: the window to own 'the AI-native operating system for independent hospitality in Europe' is closing as well-capitalised players (Foodics has a $100M AI fund) move fast. Note the EU angle — the acquired IP (Norma) is European; the capital is not."
+        },
+        {
+          title:"sunday, the QR pay-at-table fintech, raises $21M to grow a platform used by 80M diners",
+          source:"BusinessWire / Sifted / The Caterer",
+          url:"https://www.businesswire.com/news/home/20251113471652/en/sunday-Raises-$21M-to-Grow-the-Payment-Platform-Used-by-80M-Diners",
+          body:"French-founded sunday — the scan-to-pay QR solution for restaurants, bars and hotels — raised a $21M Series B, taking total funding to roughly $145M. The company says it has tripled in 12 months, now processes over $4B a year, and serves 3,000+ venues across France, the UK and the US, with 80M diners having paid via its QR flow. Its pitch: kill the paper check, turn the table faster, and capture tips and reviews at the moment of payment.",
+          quote:null,
+          insight:"sunday is a home-grown European example of the payments-as-wedge playbook: start at checkout, then expand. But it is a thin layer — pay-at-table — not a full operating system, and that's the strategic gap Tebi should press. For an independent, a QR-pay app plus a POS plus a booking tool plus loyalty is exactly the fragmentation operators are tiring of. Tebi's line: payment, ordering, bookings, loyalty and reporting in one system — not a faster way to pay bolted onto six other logins. Where sunday wins is speed-of-checkout UX; Tebi should make sure pay-at-table inside its own stack is just as frictionless."
+        }
+      ]
+    },
+    {
+      id:"eu-economics", icon:"💸", title:"Market Economics — fundamentals over fads",
+      stories:[
+        {
+          title:"Three restaurant-tech fads that faded: dynamic pricing, meal subscriptions, hot-food vending",
+          source:"Restaurant Business — Tech Check",
+          url:"https://www.restaurantbusinessonline.com/technology/3-restaurant-tech-fads-faded",
+          body:"Joe Guszkowski's Tech Check column tallied three heavily hyped restaurant technologies that have largely disappeared. Dynamic (surge) pricing collapsed fast once operators saw the Wendy's backlash, with the founder of dynamic-pricing startup Juicer pulling the product. Pandemic-era meal subscriptions (Taco Bell, Sweetgreen, Dickey's) mostly quietly ended — only a few like Panera's Sip Club survived. And the wave of hot-food vending and robot-in-a-box startups (Chowbotics, Piestro, Basil Street, RoboBurger) is now mostly gone.",
+          quote:"The more companies we spoke with, we started to hear, 'I don't want to become the next Wendy's.'",
+          insight:"A gift of a sales narrative for Tebi against shiny-object competitors. The tech that survives for independents is the unglamorous, compounding fundamentals: take payments reliably, take orders directly, know your regulars, see your numbers. Tebi's positioning: 'We don't sell you the fad of the year — we sell the system you'll still be running in five years.' Useful guardrail internally too: resist adding gimmick features (surge pricing, novelty subscriptions) that grab headlines but don't move an owner's Friday-night P&L."
+        },
+        {
+          title:"Mass closures climbed in 2025 — but the industry is just back to 2019 levels",
+          source:"Nation's Restaurant News (Technomic Top 500)",
+          url:"https://www.nrn.com/top-500-restaurants/mass-closures-became-a-lot-more-common-last-year",
+          body:"NRN's read of Technomic Top 500 data: 33 chains shut 10%+ of their systemwide units in 2025 — nearly double 2023's 17, but still just under the 35 that did so in 2019. Strip out 2020's pandemic spike (75 chains) and both 2019 and 2025 look like the normal high end of an industry that ebbs and flows. PPP and EIDL relief masked the cycle for two years; as the money ran out, closures returned. Legacy casual-dining brands were hit hardest — Hooters filed for bankruptcy after cutting 14% of its units.",
+          quote:"This industry ebbs and flows. It's always ebbed and flowed.",
+          insight:"The macro backdrop to every Tebi sales conversation in 2026 is a cost- and survival-focused operator. This reframes the pitch away from features and toward resilience: lower payment costs, commissions clawed back from delivery, labour hours saved, regulars retained, no-shows charged. The independents who survive a retrenchment year are the ones who control their costs and own their guest relationship — precisely the Tebi argument. Lead with money kept, not bells and whistles."
+        }
+      ]
+    }
+  ],
+  usSignals:[
+    {icon:"🤖",title:"Miso Robotics buys Zume Pizza's tech and 300+ patents — now the food industry's largest robotics patent holder",source:"QSR Magazine / NRN",url:"https://www.qsrmagazine.com/news/miso-robotics-acquires-zume-pizzas-technology-and-patent-portfolio/",body:"Flippy-maker Miso acquired the IP of Zume Pizza — which raised ~$450M and hit a $2B valuation before winding down in 2023 — gaining 300+ patents across robotic prep, delivery and packaging. CEO Rich Hull frames it as a 'second wave' (MySpace was first, Facebook won); Miso is dropping Zume's bake-in-a-van model and focusing on robotic food prep, following its Zignyl ops-platform acquisition.",watch:"Food robotics is consolidating, not dying — but it remains an enterprise/high-volume game (its base includes Auntie Anne's, Jersey Mike's, Jamba). Irrelevant to a 1–5-site independent's kitchen today. Tebi's defensible ground is the opposite end: owner-led, human hospitality. Watch only for the point at which robotics gets cheap enough for small QSRs — years away in the EU."},
+    {icon:"📞",title:"AI phone receptionists go commercial — Charleston's 'Kat' (Noodl) to be sold to other restaurants",source:"Slate / SmartBrief",url:"https://slate.com/life/2026/06/restaurant-reservation-phone-rezy-opentable-noodl-ai.html",body:"A Slate writer documented 'Kat', the conversational-AI receptionist at ramen spot Katsubō, built on an in-house system called Noodl that the owners plan to sell to other restaurants this year. The driver: labour costs creeping into the low-30s % of revenue make it hard to staff phone duty. Industry data cited: 43% of restaurant calls go unanswered at peak, and over half of restaurants now use or plan to use AI within a year. Slang AI, Loman and others already compete here.",watch:"The most independent-relevant AI trend this week. Missed calls = lost bookings and orders. An AI (or smart routing) that answers every call, books into the system and syncs the POS is concretely valuable to a small operator. Tebi opportunity: capture missed-reservation revenue — but frame it 'human in the loop,' supporting staff rather than replacing them, which matters more in EU labour culture."},
+    {icon:"🧑‍🍳",title:"'Will tech replace the wait staff?' vs 'The skills AI can't steal' — the human-hospitality debate sharpens",source:"Fortune / QSR Magazine",url:"https://www.qsrmagazine.com/story/the-skills-ai-cant-steal-and-why-restaurants-matter-more-than-ever/",body:"Two pieces this week framed the same tension: Fortune ran a panel on whether restaurant tech eliminates front-of-house roles, while QSR argued that in a tech-saturated future, human hospitality skills — judgment, warmth, reading a room — become more valuable, not less.",watch:"The narrative pendulum is swinging back toward 'tech should serve hospitality, not replace it.' Friendly terrain for Tebi: position the product as the thing that takes admin off the owner's plate so they can be on the floor. Every AI/automation feature should be pitched as giving time back to people, not removing them."},
+    {icon:"🗺️",title:"Forbes: AI-powered maps (GIS) help restaurants site, forecast and expand 'without guessing'",source:"Forbes / Esri",url:"https://www.forbes.com/sites/esri/2026/06/22/how-ai-powered-maps-help-restaurants-grow-revenue-without-guessing/",body:"A Forbes/Esri piece on GIS + AI for the restaurant industry: mapping demographics, foot traffic and competition to choose sites, forecast sales and guide new-concept launches with far less guesswork.",watch:"Location analytics is an enterprise-expansion tool today, but the underlying idea — decisions from data, not gut — is exactly what Tebi can democratise for independents at a smaller scale: which days and hours actually make money, which menu items carry the margin, when to add staff. 'Data without a data team' is a strong small-operator promise."},
+    {icon:"🥗",title:"Sweetgreen's turnaround 'hinges on hospitality' as it rebalances human and digital",source:"CX Dive",url:"https://www.customerexperiencedive.com/news/sweetgreens-turnaround-hospitality-human-digital/823301/",body:"Amid softening sales, Sweetgreen leadership told CX Dive the chain is leaning back into hospitality: 'We build and invest in technology to support and elevate the food and the people.' Even a digital-first darling is re-centring on human service.",watch:"Reinforces the week's theme: tech-forward operators themselves are course-correcting toward the human side. Validates Tebi's 'tech that gets out of the way' message and warns against over-automating the guest experience for independents whose entire edge is personality and warmth."},
+    {icon:"💸",title:"'Taste gets you in, technology keeps you there' — QSR on tech in a razor-thin-margin, value-conscious market",source:"QSR Magazine",url:"https://www.qsrmagazine.com/story/the-new-qsr-equation-taste-gets-you-in-technology-keeps-you-there/",body:"QSR's piece argues that with food costs elevated and guests more value-conscious than ever, great food earns a first visit but technology — loyalty, ordering, data-driven ops — is what drives the repeat visit and protects thin margins.",watch:"Useful framing for Tebi's value story: the product's job is to convert a good meal into a returning regular and to defend margin. Maps directly to the 'your regulars' loyalty play and to cost/margin visibility — both already in Tebi's roadmap narrative."},
+  ],
+  pm:[
+    {opp:"Own the 'payments + OS + AI' convergence in Europe",action:"Two weeks, two payments players climbing into AI-ops (Yoco/Dyner, Foodics/Norma). Tebi's differentiator is being OS-first with payments and AI inside — not a card reader adding features. Land the line: 'We didn't add operations to payments; we built the operating system, with payments inside.' Use against SumUp/Square-style players and pay-at-table apps (sunday) moving up the stack.",url:"https://www.foodics.com/press/foodics-completes-full-acquisition-of-norma-a-greek-data-intelligence-company-expanding-its-dedicated-ai-division/"},
+    {opp:"Sell the system that lasts, not the fad of the year",action:"'3 tech fads that faded' is perfect ammunition. Position Tebi as the durable fundamentals — reliable payments, direct ordering, regulars, clear numbers — versus gimmicks (surge pricing, novelty subscriptions, vending bots). Message: 'The system you'll still be running in five years.' Also a roadmap guardrail: don't chase headline features that don't move an owner's P&L.",url:"https://www.restaurantbusinessonline.com/technology/3-restaurant-tech-fads-faded"},
+    {opp:"Lead with resilience in a closures market",action:"With 33 chains in mass-closure territory in 2025, operators are in survival mode. Reframe every pitch around money kept: lower payment costs, delivery commissions recovered, labour hours saved, regulars retained, no-shows charged. 'Tebi is how independents control costs and own the guest relationship — the two things that decide who survives a down year.'",url:"https://www.nrn.com/top-500-restaurants/mass-closures-became-a-lot-more-common-last-year"},
+    {opp:"Capture missed-call bookings — with a 'human in the loop' frame",action:"43% of restaurant calls go unanswered at peak; AI receptionists (Noodl, Slang, Loman) are going mainstream. Opportunity for Tebi to ensure every booking/order request lands in the system (smart routing, callback, or AI answering that syncs to the POS). Frame for EU: supports the team, doesn't replace it — important given EU labour sensitivity and the human-hospitality backlash.",url:"https://slate.com/life/2026/06/restaurant-reservation-phone-rezy-opentable-noodl-ai.html"},
+    {opp:"Make human hospitality the moat — 'tech that gets out of the way'",action:"Fortune, QSR and Sweetgreen all swung toward 'tech should serve hospitality.' Tebi should own this: the product takes admin off the owner so they can be on the floor. Pitch every automation/AI feature as time given back to people, never as replacing them. Strong EU fit and a clean contrast to the robotics/automation headlines (Miso/Zume).",url:"https://www.qsrmagazine.com/story/the-skills-ai-cant-steal-and-why-restaurants-matter-more-than-ever/"},
+    {opp:"Add EU-specific alerts — coverage is still US-skewed",action:"This week's strongest EU-relevant items (Foodics/Norma's Greek IP, sunday) surfaced via MENA/EU trade press, not the main alert. Add Google Alerts: 'restaurant technology' Europe; 'hospitality tech' UK OR Germany OR France OR Spain OR Netherlands; and named EU/MENA players (allO, SumUp, Lightspeed, Sunday, Foodics, Rosetta). ~2 minutes; materially sharpens EU coverage next week.",url:null},
+  ]
+}];
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildTabs(){
+  const nav=document.getElementById('weekNav');
+  WEEKS.slice().reverse().forEach((w,i)=>{
+    const b=document.createElement('button');
+    b.className='week-tab'+(i===0?' active':'');
+    b.textContent=w.label; b.dataset.id=w.id;
+    b.onclick=()=>switchWeek(w.id); nav.appendChild(b);
+  });
+}
+
+function buildSidebar(week){
+  const inner=document.getElementById('sidebarInner');
+  inner.innerHTML='';
+  // EU
+  if(week.euSections&&week.euSections.length){
+    const g=document.createElement('div');
+    g.innerHTML='<div class="sb-group-label">🇪🇺 EU Intelligence</div>';
+    const links=document.createElement('div'); links.className='sb-links';
+    week.euSections.forEach(s=>{
+      const a=document.createElement('a'); a.className='sb-link'; a.href='#'+week.id+'-'+s.id;
+      a.innerHTML='<span style="font-size:13px">'+s.icon+'</span> '+esc(s.title);
+      a.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');};
+      links.appendChild(a);
+    }); g.appendChild(links); inner.appendChild(g);
+  }
+  // US
+  if(week.usSignals&&week.usSignals.length){
+    const g=document.createElement('div');
+    g.innerHTML='<div class="sb-group-label">🇺🇸 US Signals</div>';
+    const a=document.createElement('a'); a.className='sb-link'; a.href='#'+week.id+'-us';
+    a.innerHTML='<span style="font-size:13px">📡</span> This week\'s signals ('+week.usSignals.length+')';
+    a.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');};
+    const links=document.createElement('div'); links.className='sb-links';
+    links.appendChild(a); g.appendChild(links); inner.appendChild(g);
+  }
+  // PM
+  const g2=document.createElement('div');
+  g2.innerHTML='<div class="sb-group-label">Strategic</div>';
+  const a2=document.createElement('a'); a2.className='sb-link'; a2.href='#'+week.id+'-pm';
+  a2.innerHTML='<span style="font-size:13px">🎯</span> Product Marketing';
+  a2.onclick=()=>{document.querySelectorAll('.sb-link').forEach(x=>x.classList.remove('active'));a2.classList.add('active');};
+  const links2=document.createElement('div'); links2.className='sb-links'; links2.appendChild(a2);
+  g2.appendChild(links2); inner.appendChild(g2);
+}
+
+function buildWeekPane(week){
+  const pane=document.createElement('div');
+  pane.className='week-pane'; pane.id='pane-'+week.id;
+
+  // Hero
+  const euStories=(week.euSections||[]).reduce((a,s)=>a+(s.stories||[]).length,0);
+  pane.innerHTML=`<div class="hero">
+    <div class="hero-eyebrow">Restaurant Tech Intelligence &middot; ${esc(week.dateRange)}</div>
+    <div class="hero-title">Weekly Update</div>
+    <div class="hero-sub">${euStories} EU stories &middot; ${(week.usSignals||[]).length} US signals &middot; ${(week.pm||[]).length} positioning opportunities</div>
+    <div class="hero-tags">${week.tags.map(t=>'<span class="hero-tag">'+esc(t)+'</span>').join('')}</div>
+  </div>`;
+
+  // TL;DR
+  let th='<div class="tldr"><div class="tldr-hdr">📌&nbsp; TL;DR &mdash; This week&rsquo;s signal</div>';
+  week.tldr.forEach(r=>{th+=`<div class="tldr-row ${r.r==='eu'?'tldr-eu':'tldr-us'}"><div class="tldr-theme">${esc(r.theme)}</div><div class="tldr-text">${esc(r.text)}</div></div>`;});
+  th+='</div>'; pane.innerHTML+=th;
+
+  // EU region header
+  const euHdr=document.createElement('div'); euHdr.className='region-hdr eu';
+  euHdr.innerHTML='<span class="region-hdr-label">🇪🇺 EU Intelligence</span><div class="region-hdr-line"></div><span class="region-hdr-sub">Our market — competitors &amp; opportunities</span>';
+  pane.appendChild(euHdr);
+
+  // EU sections
+  (week.euSections||[]).forEach(s=>{
+    const sec=document.createElement('div'); sec.className='section'; sec.id=week.id+'-'+s.id;
+    const hdr=document.createElement('div'); hdr.className='sec-hdr';
+    hdr.innerHTML=`<span class="sec-icon">${s.icon}</span><span class="sec-title">${esc(s.title)}</span><span class="sec-toggle">&#9662;</span>`;
+    hdr.onclick=()=>sec.classList.toggle('collapsed'); sec.appendChild(hdr);
+    const body=document.createElement('div'); body.className='sec-body';
+    (s.stories||[]).forEach(st=>{
+      const d=document.createElement('div'); d.className='story';
+      const titleEl=st.url?`<a class="story-title" href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.title)}</a>`:`<span class="story-title">${esc(st.title)}</span>`;
+      let h=`<div class="story-meta">${titleEl}<span class="story-source">${esc(st.source)}</span></div>`;
+      h+=`<p class="story-body">${esc(st.body)}</p>`;
+      if(st.quote)h+=`<div class="quote">&ldquo;${esc(st.quote)}&rdquo;</div>`;
+      if(st.insight)h+=`<div class="insight"><span class="insight-lbl">⚡ Tebi insight</span>${esc(st.insight)}</div>`;
+      d.innerHTML=h; body.appendChild(d);
+    });
+    sec.appendChild(body); pane.appendChild(sec);
+  });
+
+  // US region header
+  const usHdr=document.createElement('div'); usHdr.className='region-hdr us';
+  usHdr.innerHTML='<span class="region-hdr-label">🇺🇸 US Signals</span><div class="region-hdr-line"></div><span class="region-hdr-sub">What&rsquo;s starting there — watch for EU arrival</span>';
+  pane.appendChild(usHdr);
+
+  // US signals compact block
+  if(week.usSignals&&week.usSignals.length){
+    const block=document.createElement('div'); block.className='us-signals'; block.id=week.id+'-us';
+    week.usSignals.forEach(sig=>{
+      const card=document.createElement('div'); card.className='us-signal-card';
+      const titleEl=sig.url?`<a class="usc-title" href="${esc(sig.url)}" target="_blank" rel="noopener">${esc(sig.title)}</a>`:`<span class="usc-title">${esc(sig.title)}</span>`;
+      card.innerHTML=`
+        <div class="usc-top"><span class="usc-icon">${sig.icon}</span>${titleEl}</div>
+        <div class="usc-meta"><span class="usc-source">${esc(sig.source)}</span></div>
+        <div class="usc-body">${esc(sig.body)}</div>
+        <div class="usc-watch"><span class="usc-watch-lbl">📡 EU watch</span>${esc(sig.watch)}</div>`;
+      block.appendChild(card);
+    });
+    pane.appendChild(block);
+  }
+
+  // Product marketing header
+  const pmHdr=document.createElement('div'); pmHdr.className='region-hdr global';
+  pmHdr.innerHTML='<span class="region-hdr-label">🎯 Product Marketing</span><div class="region-hdr-line"></div>';
+  pane.appendChild(pmHdr);
+
+  // PM table
+  if(week.pm&&week.pm.length){
+    const sec=document.createElement('div'); sec.className='section'; sec.id=week.id+'-pm';
+    const hdr=document.createElement('div'); hdr.className='sec-hdr';
+    hdr.innerHTML='<span class="sec-icon">🎯</span><span class="sec-title">Positioning Opportunities</span><span class="sec-toggle">&#9662;</span>';
+    hdr.onclick=()=>sec.classList.toggle('collapsed'); sec.appendChild(hdr);
+    const body=document.createElement('div'); body.className='sec-body';
+    let t='<table class="pm-table"><thead><tr><th style="width:220px">Opportunity</th><th>Suggested positioning / action</th></tr></thead><tbody>';
+    week.pm.forEach(r=>{
+      const src=r.url?`<div class="pm-src"><a href="${esc(r.url)}" target="_blank" rel="noopener">Source ↗</a></div>`:'';
+      t+=`<tr><td><span class="pm-opp">${esc(r.opp)}</span>${src}</td><td>${esc(r.action)}</td></tr>`;
+    });
+    t+='</tbody></table>'; body.innerHTML=t;
+    sec.appendChild(body); pane.appendChild(sec);
+  }
+
+  return pane;
+}
+
+function switchWeek(id){
+  document.querySelectorAll('.week-tab').forEach(t=>t.classList.toggle('active',t.dataset.id===id));
+  document.querySelectorAll('.week-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+id));
+  const w=WEEKS.find(x=>x.id===id); if(w)buildSidebar(w);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function init(){
+  buildTabs();
+  const main=document.getElementById('mainContent');
+  WEEKS.slice().reverse().forEach((w,i)=>{
+    const pane=buildWeekPane(w); if(i===0)pane.classList.add('active'); main.appendChild(pane);
+  });
+  const latest=WEEKS.slice().reverse()[0]; if(latest)buildSidebar(latest);
+}
+init();
+</script>
+</body>
+</html>
